@@ -1,0 +1,28 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "campusconnect2025-f18c8",
+          "appId": "1:489670165245:android:1202f673db8dec07e5f494",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "campusconnect2025-f18c8",
+          "configurations": {
+            "android": "1:489670165245:android:1202f673db8dec07e5f494",
+            "ios": "1:489670165245:ios:745f303df319195ae5f494",
+            "macos": "1:489670165245:ios:745f303df319195ae5f494",
+            "web": "1:489670165245:web:c293b99dd1da00fce5f494",
+            "windows": "1:489670165245:web:86d4c56f224f2bd6e5f494"
+          }
+        }
+      }
+    }
+  },
+  "firestore": {
+    "rules": "firestore.rules"
+  }
+}

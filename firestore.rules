@@ -1,0 +1,44 @@
+// Firestore security rules for Campus Connect
+// - Users can create their own profile document at /users/{uid}
+// - Users can read/update only their own profile
+// - Events can be created by authenticated users and edited by the creator or an admin
+// - Admin operations require a custom claim `admin: true` set via Firebase Admin SDK
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Users collection: each user document key is the auth UID
+    match /users/{userId} {
+      // Allow creation only when the signed-in UID equals the document ID
+      allow create: if request.auth != null && request.auth.uid == userId;
+
+      // Allow read/update only for the owner
+      allow read, update: if request.auth != null && request.auth.uid == userId;
+
+      // Disallow client-side delete to avoid accidental removal; admins can delete via server SDK
+      allow delete: if false;
+    }
+
+    // Events collection: require a `creatorId` field on create.
+    match /events/{eventId} {
+      // Only authenticated users may create events and must set themselves as creatorId
+      allow create: if request.auth != null
+                    && request.resource.data.creatorId == request.auth.uid;
+
+      // Events are readable by everyone (adjust if you want private events)
+      allow read: if true;
+
+      // Only the event creator or an admin (custom claim) may update/delete
+      allow update, delete: if request.auth != null
+                             && (request.auth.uid == resource.data.creatorId
+                                  || request.auth.token.admin == true);
+    }
+
+    // Fallback: deny all other writes, allow reads only for authenticated users
+    match /{document=**} {
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
+  }
+}
