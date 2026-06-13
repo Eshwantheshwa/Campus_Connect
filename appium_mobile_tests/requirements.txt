@@ -1,0 +1,15 @@
+# Campus Connect — Appium Mobile Test Suite
+# Python dependencies
+
+# Core Appium client (Python bindings)
+Appium-Python-Client>=3.0.0
+
+# Excel report generation
+openpyxl>=3.1.2
+
+# HTTP & networking (used by Appium under the hood)
+requests>=2.31.0
+
+# Optional: pytest integration (run with `pytest test_suite.py`)
+pytest>=7.4.0
+pytest-html>=4.1.0

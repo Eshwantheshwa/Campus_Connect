@@ -43,3 +43,18 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Firebase
+.firebase/
+
+# Python Cache
+__pycache__/
+*.pyc
+
+# Appium Log Files
+*.log
+appium_tests/appium_server.log
+
+# Appium outputs
+**/screenshots/
+**/reports/
