@@ -96,7 +96,7 @@ class _EventFeedbackScreenState
               height: 80,
               decoration: BoxDecoration(
                 color: const Color(0xFF6C63FF)
-                    .withOpacity(0.15),
+                    .withValues(alpha: 0.15),
                 shape: BoxShape.circle,
               ),
               child: const Icon(Icons.celebration_rounded,
@@ -190,7 +190,7 @@ class _EventFeedbackScreenState
                     decoration: BoxDecoration(
                       color: isSelected
                           ? const Color(0xFF6C63FF)
-                              .withOpacity(0.2)
+                              .withValues(alpha: 0.2)
                           : const Color(0xFF1E1E2A),
                       borderRadius:
                           BorderRadius.circular(20),

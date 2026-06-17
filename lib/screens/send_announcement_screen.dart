@@ -252,18 +252,18 @@ class _SendAnnouncementScreenState
                           ));
                           return;
                         }
+                        final messenger = ScaffoldMessenger.of(context);
+                        final navigator = Navigator.of(context);
                         setState(() => _isLoading = true);
                         await Future.delayed(
                             const Duration(seconds: 1));
-                        if (!mounted) return;
-                        ScaffoldMessenger.of(context)
-                            .showSnackBar(const SnackBar(
+                        messenger.showSnackBar(const SnackBar(
                           content:
                               Text('Announcement sent!'),
                           backgroundColor:
                               Color(0xFF43E8A0),
                         ));
-                        Navigator.pop(context);
+                        navigator.pop();
                       },
                 icon: _isLoading
                     ? const SizedBox(

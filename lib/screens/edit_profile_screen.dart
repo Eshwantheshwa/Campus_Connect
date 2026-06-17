@@ -205,11 +205,11 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 onPressed: _isLoading
                     ? null
                     : () async {
+                        final navigator = Navigator.of(context);
                         setState(() => _isLoading = true);
                         await Future.delayed(
                             const Duration(seconds: 1));
-                        if (!mounted) return;
-                        Navigator.pop(context);
+                        navigator.pop();
                       },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFF6C63FF),

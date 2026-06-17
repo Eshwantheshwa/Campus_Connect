@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
-import '../../services/auth_service.dart';
 import '../events/events_screen.dart';
 import '../events/my_events_screen.dart';
 import '../profile/profile_screen.dart';
@@ -71,7 +69,6 @@ class HomeFeedScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final authService = context.watch<AuthService>();
     return Scaffold(
       backgroundColor: const Color(0xFF0F0F13),
       body: SafeArea(
@@ -294,9 +291,9 @@ class HomeFeedScreen extends StatelessWidget {
                                     gradient: LinearGradient(
                                       colors: [
                                         const Color(0xFF6C63FF)
-                                            .withOpacity(0.3),
+                                            .withValues(alpha: 0.3),
                                         const Color(0xFF43E8A0)
-                                            .withOpacity(0.1),
+                                            .withValues(alpha: 0.1),
                                       ],
                                     ),
                                   ),
@@ -327,8 +324,8 @@ class HomeFeedScreen extends StatelessWidget {
                                               BoxDecoration(
                                             color: const Color(
                                                     0xFF43E8A0)
-                                                .withOpacity(
-                                                    0.15),
+                                                .withValues(
+                                                    alpha: 0.15),
                                             borderRadius:
                                                 BorderRadius
                                                     .circular(
@@ -514,7 +511,7 @@ class HomeFeedScreen extends StatelessWidget {
                                   height: 48,
                                   decoration: BoxDecoration(
                                     color: color
-                                        .withOpacity(0.15),
+                                        .withValues(alpha: 0.15),
                                     borderRadius:
                                         BorderRadius.circular(
                                             14),
@@ -553,13 +550,12 @@ class HomeFeedScreen extends StatelessWidget {
                                   ),
                                 ),
                                 Container(
-                                  padding: const EdgeInsets
-                                      .symmetric(
+                                  padding: const EdgeInsets.symmetric(
                                       horizontal: 10,
                                       vertical: 4),
                                   decoration: BoxDecoration(
                                     color:
-                                        color.withOpacity(0.15),
+                                        color.withValues(alpha: 0.15),
                                     borderRadius:
                                         BorderRadius.circular(
                                             20),

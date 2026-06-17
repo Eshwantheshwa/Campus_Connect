@@ -99,7 +99,7 @@ class _UserManagementScreenState extends State<UserManagementScreen> {
                           decoration: BoxDecoration(
                             color: isActive
                                 ? const Color(0xFF6C63FF)
-                                    .withOpacity(0.2)
+                                    .withValues(alpha: 0.2)
                                 : const Color(0xFF1E1E2A),
                             borderRadius: BorderRadius.circular(20),
                             border: Border.all(
@@ -298,12 +298,12 @@ class _UserManagementScreenState extends State<UserManagementScreen> {
                               ),
                               decoration: BoxDecoration(
                                 color:
-                                    statusColor.withOpacity(0.15),
+                                    statusColor.withValues(alpha: 0.15),
                                 borderRadius:
                                     BorderRadius.circular(20),
                                 border: Border.all(
                                   color:
-                                      statusColor.withOpacity(0.3),
+                                      statusColor.withValues(alpha: 0.3),
                                 ),
                               ),
                               child: Text(
@@ -425,9 +425,9 @@ class _UserManagementScreenState extends State<UserManagementScreen> {
           vertical: 14,
         ),
         decoration: BoxDecoration(
-          color: color.withOpacity(0.1),
+          color: color.withValues(alpha: 0.1),
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: color.withOpacity(0.3)),
+          border: Border.all(color: color.withValues(alpha: 0.3)),
         ),
         child: Row(
           children: [

@@ -86,7 +86,7 @@ class _ForgotPasswordScreenState
                 height: 64,
                 decoration: BoxDecoration(
                   color: const Color(0xFF6C63FF)
-                      .withOpacity(0.15),
+                      .withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: const Icon(
@@ -163,16 +163,16 @@ class _ForgotPasswordScreenState
                   decoration: BoxDecoration(
                     color: _isSuccess
                         ? const Color(0xFF43E8A0)
-                            .withOpacity(0.12)
+                            .withValues(alpha: 0.12)
                         : const Color(0xFFFF6B6B)
-                            .withOpacity(0.12),
+                            .withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(
                       color: _isSuccess
                           ? const Color(0xFF43E8A0)
-                              .withOpacity(0.3)
+                              .withValues(alpha: 0.3)
                           : const Color(0xFFFF6B6B)
-                              .withOpacity(0.3),
+                              .withValues(alpha: 0.3),
                     ),
                   ),
                   child: Row(

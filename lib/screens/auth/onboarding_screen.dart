@@ -79,9 +79,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           height: 140,
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(40),
-                            color: (page['color'] as Color).withOpacity(0.15),
+                            color: (page['color'] as Color).withValues(alpha: 0.15),
                             border: Border.all(
-                              color: (page['color'] as Color).withOpacity(0.3),
+                              color: (page['color'] as Color).withValues(alpha: 0.3),
                               width: 1.5,
                             ),
                           ),

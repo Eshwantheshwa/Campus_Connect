@@ -392,12 +392,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       width: double.infinity,
                       child: OutlinedButton.icon(
                         onPressed: () async {
+                          final navigator = Navigator.of(context);
                           await context
                               .read<AuthService>()
                               .logout();
                           if (!mounted) return;
-                          Navigator.pushReplacement(
-                            context,
+                          navigator.pushReplacement(
                             MaterialPageRoute(
                                 builder: (_) =>
                                     const LoginScreen()),

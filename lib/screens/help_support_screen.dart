@@ -113,9 +113,7 @@ class _HelpSupportScreenState extends State<HelpSupportScreen> {
                   fontSize: 16, fontWeight: FontWeight.w600)),
             const SizedBox(height: 14),
 
-            ..._faqs.asMap().entries.map((entry) {
-              final index = entry.key;
-              final faq = entry.value;
+            ..._faqs.map((faq) {
               return Container(
                 margin: const EdgeInsets.only(bottom: 10),
                 decoration: BoxDecoration(

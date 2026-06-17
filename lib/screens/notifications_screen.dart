@@ -122,10 +122,10 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                     vertical: 10,
                   ),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF6C63FF).withOpacity(0.1),
+                    color: const Color(0xFF6C63FF).withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(
-                      color: const Color(0xFF6C63FF).withOpacity(0.2),
+                      color: const Color(0xFF6C63FF).withValues(alpha: 0.2),
                     ),
                   ),
                   child: Row(
@@ -206,12 +206,12 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         decoration: BoxDecoration(
           color: isRead
               ? const Color(0xFF1E1E2A)
-              : const Color(0xFF6C63FF).withOpacity(0.08),
+              : const Color(0xFF6C63FF).withValues(alpha: 0.08),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
             color: isRead
                 ? const Color(0xFF2E2E42)
-                : const Color(0xFF6C63FF).withOpacity(0.2),
+                : const Color(0xFF6C63FF).withValues(alpha: 0.2),
           ),
         ),
         child: Row(
@@ -220,7 +220,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
               width: 44,
               height: 44,
               decoration: BoxDecoration(
-                color: (notif['color'] as Color).withOpacity(0.15),
+                color: (notif['color'] as Color).withValues(alpha: 0.15),
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Icon(

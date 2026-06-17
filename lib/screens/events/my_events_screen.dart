@@ -196,7 +196,7 @@ class _MyEventsScreenState extends State<MyEventsScreen>
                               decoration: BoxDecoration(
                                 color: const Color(
                                         0xFF6C63FF)
-                                    .withOpacity(0.15),
+                                    .withValues(alpha: 0.15),
                                 borderRadius:
                                     BorderRadius.circular(
                                         14),
@@ -242,7 +242,7 @@ class _MyEventsScreenState extends State<MyEventsScreen>
                                       vertical: 4),
                               decoration: BoxDecoration(
                                 color: const Color(0xFF43E8A0)
-                                    .withOpacity(0.15),
+                                    .withValues(alpha: 0.15),
                                 borderRadius:
                                     BorderRadius.circular(20),
                               ),

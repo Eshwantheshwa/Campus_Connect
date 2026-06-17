@@ -58,7 +58,7 @@ class _EventApprovalScreenState extends State<EventApprovalScreen> {
                     width: 80,
                     height: 80,
                     decoration: BoxDecoration(
-                      color: const Color(0xFF43E8A0).withOpacity(0.1),
+                      color: const Color(0xFF43E8A0).withValues(alpha: 0.1),
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(
@@ -97,10 +97,10 @@ class _EventApprovalScreenState extends State<EventApprovalScreen> {
                 child: Container(
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFFF6B6B).withOpacity(0.1),
+                    color: const Color(0xFFFF6B6B).withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(14),
                     border: Border.all(
-                      color: const Color(0xFFFF6B6B).withOpacity(0.3),
+                      color: const Color(0xFFFF6B6B).withValues(alpha: 0.3),
                     ),
                   ),
                   child: Row(
@@ -170,7 +170,7 @@ class _EventApprovalScreenState extends State<EventApprovalScreen> {
                                       ),
                                       decoration: BoxDecoration(
                                         color: const Color(0xFF6C63FF)
-                                            .withOpacity(0.15),
+                                            .withValues(alpha: 0.15),
                                         borderRadius:
                                             BorderRadius.circular(20),
                                       ),
@@ -192,7 +192,7 @@ class _EventApprovalScreenState extends State<EventApprovalScreen> {
                                       ),
                                       decoration: BoxDecoration(
                                         color: const Color(0xFFFFD166)
-                                            .withOpacity(0.15),
+                                            .withValues(alpha: 0.15),
                                         borderRadius:
                                             BorderRadius.circular(20),
                                       ),
@@ -278,12 +278,12 @@ class _EventApprovalScreenState extends State<EventApprovalScreen> {
                                       ),
                                       decoration: BoxDecoration(
                                         color: const Color(0xFF43E8A0)
-                                            .withOpacity(0.15),
+                                            .withValues(alpha: 0.15),
                                         borderRadius:
                                             BorderRadius.circular(12),
                                         border: Border.all(
                                           color: const Color(0xFF43E8A0)
-                                              .withOpacity(0.3),
+                                              .withValues(alpha: 0.3),
                                         ),
                                       ),
                                       child: const Row(
@@ -327,12 +327,12 @@ class _EventApprovalScreenState extends State<EventApprovalScreen> {
                                       ),
                                       decoration: BoxDecoration(
                                         color: const Color(0xFFFF6B6B)
-                                            .withOpacity(0.15),
+                                            .withValues(alpha: 0.15),
                                         borderRadius:
                                             BorderRadius.circular(12),
                                         border: Border.all(
                                           color: const Color(0xFFFF6B6B)
-                                              .withOpacity(0.3),
+                                              .withValues(alpha: 0.3),
                                         ),
                                       ),
                                       child: const Row(

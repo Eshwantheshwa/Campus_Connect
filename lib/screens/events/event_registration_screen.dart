@@ -191,7 +191,7 @@ class _EventRegistrationScreenState
                     decoration: BoxDecoration(
                       color: isSelected
                           ? const Color(0xFF6C63FF)
-                              .withOpacity(0.2)
+                              .withValues(alpha: 0.2)
                           : const Color(0xFF1E1E2A),
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(

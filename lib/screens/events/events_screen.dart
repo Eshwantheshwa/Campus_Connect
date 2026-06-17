@@ -82,7 +82,7 @@ class _EventsScreenState extends State<EventsScreen> {
                             decoration: BoxDecoration(
                               color: isActive
                                   ? const Color(0xFF6C63FF)
-                                      .withOpacity(0.2)
+                                      .withValues(alpha: 0.2)
                                   : const Color(0xFF1E1E2A),
                               borderRadius: BorderRadius.circular(20),
                               border: Border.all(
@@ -184,7 +184,7 @@ class _EventsScreenState extends State<EventsScreen> {
                               width: 52,
                               height: 52,
                               decoration: BoxDecoration(
-                                color: color.withOpacity(0.15),
+                                color: color.withValues(alpha: 0.15),
                                 borderRadius: BorderRadius.circular(14),
                               ),
                               child: Icon(
@@ -221,7 +221,7 @@ class _EventsScreenState extends State<EventsScreen> {
                                         horizontal: 8, vertical: 3),
                                     decoration: BoxDecoration(
                                       color: const Color(0xFF6C63FF)
-                                          .withOpacity(0.15),
+                                          .withValues(alpha: 0.15),
                                       borderRadius:
                                           BorderRadius.circular(20),
                                     ),
@@ -243,7 +243,7 @@ class _EventsScreenState extends State<EventsScreen> {
                                   padding: const EdgeInsets.symmetric(
                                       horizontal: 10, vertical: 4),
                                   decoration: BoxDecoration(
-                                    color: color.withOpacity(0.15),
+                                    color: color.withValues(alpha: 0.15),
                                     borderRadius:
                                         BorderRadius.circular(20),
                                   ),
@@ -263,7 +263,7 @@ class _EventsScreenState extends State<EventsScreen> {
                                         horizontal: 10, vertical: 4),
                                     decoration: BoxDecoration(
                                       color: const Color(0xFF43E8A0)
-                                          .withOpacity(0.15),
+                                          .withValues(alpha: 0.15),
                                       borderRadius:
                                           BorderRadius.circular(20),
                                     ),

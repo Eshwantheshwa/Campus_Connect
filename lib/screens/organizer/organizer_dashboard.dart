@@ -125,11 +125,11 @@ class _OrganizerDashboardState
                       ),
                       IconButton(
                         onPressed: () async {
+                          final navigator = Navigator.of(context);
                           final authService = context.read<AuthService>();
                           await authService.logout();
                           if (!mounted) return;
-                          Navigator.pushAndRemoveUntil(
-                            context,
+                          navigator.pushAndRemoveUntil(
                             MaterialPageRoute(
                               builder: (_) => const SplashScreen(),
                             ),

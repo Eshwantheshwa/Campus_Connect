@@ -111,7 +111,7 @@ class _AttendeeManagementScreenState
                           horizontal: 12, vertical: 6),
                       decoration: BoxDecoration(
                         color: const Color(0xFF43E8A0)
-                            .withOpacity(0.15),
+                            .withValues(alpha: 0.15),
                         borderRadius:
                             BorderRadius.circular(20),
                       ),
@@ -187,9 +187,9 @@ class _AttendeeManagementScreenState
                             decoration: BoxDecoration(
                               color: isPresent
                                   ? const Color(0xFF43E8A0)
-                                      .withOpacity(0.15)
+                                      .withValues(alpha: 0.15)
                                   : const Color(0xFFFF6B6B)
-                                      .withOpacity(0.15),
+                                      .withValues(alpha: 0.15),
                               borderRadius:
                                   BorderRadius.circular(
                                       14),
@@ -246,7 +246,7 @@ class _AttendeeManagementScreenState
                                   decoration: BoxDecoration(
                                     color: const Color(
                                             0xFF43E8A0)
-                                        .withOpacity(0.15),
+                                        .withValues(alpha: 0.15),
                                     borderRadius:
                                         BorderRadius
                                             .circular(20),
@@ -280,7 +280,7 @@ class _AttendeeManagementScreenState
                                   decoration: BoxDecoration(
                                     color: const Color(
                                             0xFFFF6B6B)
-                                        .withOpacity(0.15),
+                                        .withValues(alpha: 0.15),
                                     borderRadius:
                                         BorderRadius
                                             .circular(20),

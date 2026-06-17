@@ -65,7 +65,7 @@ class _RegistrationConfirmationScreenState
                     width: 90,
                     height: 90,
                     decoration: BoxDecoration(
-                      color: const Color(0xFF43E8A0).withOpacity(0.15),
+                      color: const Color(0xFF43E8A0).withValues(alpha: 0.15),
                       shape: BoxShape.circle,
                       border: Border.all(
                         color: const Color(0xFF43E8A0),
@@ -213,10 +213,10 @@ class _RegistrationConfirmationScreenState
                 Container(
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF43E8A0).withOpacity(0.1),
+                    color: const Color(0xFF43E8A0).withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(
-                      color: const Color(0xFF43E8A0).withOpacity(0.3),
+                      color: const Color(0xFF43E8A0).withValues(alpha: 0.3),
                     ),
                   ),
                   child: const Row(

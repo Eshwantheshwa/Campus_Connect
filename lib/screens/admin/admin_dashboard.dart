@@ -85,10 +85,10 @@ class _AdminDashboardState extends State<AdminDashboard> {
                           vertical: 4,
                         ),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFFF6B6B).withOpacity(0.15),
+                          color: const Color(0xFFFF6B6B).withValues(alpha: 0.15),
                           borderRadius: BorderRadius.circular(20),
                           border: Border.all(
-                            color: const Color(0xFFFF6B6B).withOpacity(0.3),
+                            color: const Color(0xFFFF6B6B).withValues(alpha: 0.3),
                           ),
                         ),
                         child: const Text(
@@ -104,18 +104,16 @@ class _AdminDashboardState extends State<AdminDashboard> {
                   ),
                   IconButton(
                     onPressed: () async {
+                      final navigator = Navigator.of(context);
                       final authService = context.read<AuthService>();
                       await authService.logout();
                       await Future.delayed(const Duration(milliseconds: 500));
-                      if (mounted) {
-                        Navigator.pushAndRemoveUntil(
-                          context,
-                          MaterialPageRoute(
-                            builder: (_) => const SplashScreen(),
-                          ),
-                          (route) => false,
-                        );
-                      }
+                      navigator.pushAndRemoveUntil(
+                        MaterialPageRoute(
+                          builder: (_) => const SplashScreen(),
+                        ),
+                        (route) => false,
+                      );
                     },
                     icon: const Icon(
                       Icons.logout_rounded,
@@ -177,10 +175,10 @@ class _AdminDashboardState extends State<AdminDashboard> {
                 Container(
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFFFD166).withOpacity(0.1),
+                    color: const Color(0xFFFFD166).withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(14),
                     border: Border.all(
-                      color: const Color(0xFFFFD166).withOpacity(0.3),
+                      color: const Color(0xFFFFD166).withValues(alpha: 0.3),
                     ),
                   ),
                   child: Row(
@@ -307,7 +305,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
             width: 36,
             height: 36,
             decoration: BoxDecoration(
-              color: color.withOpacity(0.15),
+              color: color.withValues(alpha: 0.15),
               borderRadius: BorderRadius.circular(10),
             ),
             child: Icon(icon, color: color, size: 18),
@@ -361,7 +359,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
               width: 48,
               height: 48,
               decoration: BoxDecoration(
-                color: color.withOpacity(0.15),
+                color: color.withValues(alpha: 0.15),
                 borderRadius: BorderRadius.circular(14),
               ),
               child: Icon(icon, color: color, size: 24),

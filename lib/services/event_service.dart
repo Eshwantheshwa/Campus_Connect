@@ -1,126 +1,61 @@
-import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 class EventService {
-  final List<Map<String, dynamic>> _events = [
-    {
-      'title': 'Hackathon 2025',
-      'date': 'May 15-16',
-      'venue': 'CSE Block B',
-      'colorValue': 0xFF6C63FF,
-      'tag': 'Tech',
-      'spotsLeft': 200,
-      'isFree': true,
-    },
-    {
-      'title': 'Inter-Dept Football',
-      'date': 'May 12',
-      'venue': 'Sports Ground A',
-      'colorValue': 0xFFFFD166,
-      'tag': 'Sports',
-      'spotsLeft': 50,
-      'isFree': true,
-    },
-    {
-      'title': 'Art Exhibition',
-      'date': 'May 10',
-      'venue': 'Art Block C',
-      'colorValue': 0xFF43E8A0,
-      'tag': 'Arts',
-      'spotsLeft': 50,
-      'isFree': true,
-    },
-    {
-      'title': 'Photography Workshop',
-      'date': 'May 18',
-      'venue': 'Media Lab',
-      'colorValue': 0xFFFF6B6B,
-      'tag': 'Arts',
-      'spotsLeft': 30,
-      'isFree': false,
-    },
-    {
-      'title': 'Cultural Night 2025',
-      'date': 'May 20',
-      'venue': 'Main Hall',
-      'colorValue': 0xFFFFD166,
-      'tag': 'Social',
-      'spotsLeft': 500,
-      'isFree': true,
-    },
-    {
-      'title': 'Startup Pitch Competition',
-      'date': 'May 22',
-      'venue': 'Seminar Hall',
-      'colorValue': 0xFF6C63FF,
-      'tag': 'Tech',
-      'spotsLeft': 100,
-      'isFree': false,
-    },
-  ];
+  final FirebaseFirestore _db = FirebaseFirestore.instance;
 
-  Stream<QuerySnapshot> getEvents() {
-    // Convert mock data to stream that emulates Firestore QuerySnapshot
-    return Stream.value(
-      _MockQuerySnapshot(_events),
-    );
+  /// Returns a stream of all events from Firestore.
+  Stream<QuerySnapshot<Map<String, dynamic>>> getEvents() {
+    return _db.collection('events').snapshots();
   }
 
-  List<Map<String, dynamic>> filterEvents({required String filter, required String query}) {
-    return _events.where((event) {
+  /// Returns a stream of filtered events from Firestore.
+  Stream<QuerySnapshot<Map<String, dynamic>>> getFilteredEvents({
+    required String filter,
+    required String query,
+  }) {
+    return _db.collection('events').snapshots();
+  }
+
+  /// Returns a list of events filtered by [filter] and [query] from a snapshot.
+  List<Map<String, dynamic>> filterEvents({
+    required List<QueryDocumentSnapshot<Map<String, dynamic>>> docs,
+    required String filter,
+    required String query,
+  }) {
+    return docs.where((doc) {
+      final data = doc.data();
       final matchesFilter = filter == 'All' ||
-          event['tag'] == filter ||
-          (filter == 'Free' && event['isFree'] == true) ||
-          (filter == 'Today' && event['date'] == 'Today');
+          data['tag'] == filter ||
+          (filter == 'Free' && data['isFree'] == true) ||
+          (filter == 'Today' && data['date'] == 'Today');
       final matchesSearch = query.isEmpty ||
-          (event['title'] as String)
+          ((data['title'] as String?) ?? '')
               .toLowerCase()
               .contains(query.toLowerCase());
       return matchesFilter && matchesSearch;
-    }).toList();
+    }).map((doc) => doc.data()).toList();
   }
-}
 
-// Mock QuerySnapshot implementation
-class _MockQuerySnapshot implements QuerySnapshot {
-  final List<Map<String, dynamic>> data;
-
-  _MockQuerySnapshot(this.data);
-
-  @override
-  List<QueryDocumentSnapshot> get docs => data
-      .asMap()
-      .entries
-      .map((e) => _MockQueryDocumentSnapshot(e.value))
-      .toList();
-
-  @override
-  int get size => docs.length;
-
-  @override
-  bool get empty => docs.isEmpty;
-
-  @override
-  SnapshotMetadata get metadata => throw UnimplementedError();
-
-  @override
-  List<DocumentChange<QueryDocumentSnapshot>> get docChanges => throw UnimplementedError();
-
-  @override
-  Future<void> forEach(void Function(QueryDocumentSnapshot) f) {
-    throw UnimplementedError();
+  /// Register a user for an event.
+  Future<void> registerForEvent({
+    required String eventId,
+    required String userId,
+  }) async {
+    await _db.collection('registrations').add({
+      'eventId': eventId,
+      'userId': userId,
+      'registeredAt': FieldValue.serverTimestamp(),
+    });
   }
-}
 
-// Mock QueryDocumentSnapshot implementation
-class _MockQueryDocumentSnapshot implements QueryDocumentSnapshot {
-  final Map<String, dynamic> _data;
+  /// Get upcoming events limited to [limit].
+  Stream<QuerySnapshot<Map<String, dynamic>>> getUpcomingEvents({int limit = 5}) {
+    return _db.collection('events').limit(limit).snapshots();
+  }
 
-  _MockQueryDocumentSnapshot(this._data);
-
-  @override
-  Map<String, dynamic> data() => _data;
-
-  @override
-  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+  /// Get a single event by ID.
+  Future<Map<String, dynamic>?> getEventById(String eventId) async {
+    final doc = await _db.collection('events').doc(eventId).get();
+    return doc.data();
+  }
 }

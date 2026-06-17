@@ -9,7 +9,6 @@ class CalendarScreen extends StatefulWidget {
 
 class _CalendarScreenState extends State<CalendarScreen> {
   int _selectedDay = 15;
-  final int _currentMonth = 5;
   final int _currentYear = 2025;
 
   final Map<int, List<Map<String, dynamic>>> _eventsByDay = {

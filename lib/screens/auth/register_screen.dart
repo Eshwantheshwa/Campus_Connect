@@ -244,11 +244,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
                       color: const Color(0xFFFF6B6B)
-                          .withOpacity(0.1),
+                          .withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
                         color: const Color(0xFFFF6B6B)
-                            .withOpacity(0.3),
+                            .withValues(alpha: 0.3),
                       ),
                     ),
                     child: Row(
@@ -327,7 +327,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           decoration: BoxDecoration(
                             color: _selectedRole == 'student'
                                 ? const Color(0xFF6C63FF)
-                                    .withOpacity(0.2)
+                                    .withValues(alpha: 0.2)
                                 : const Color(0xFF1E1E2A),
                             borderRadius:
                                 BorderRadius.circular(12),
@@ -377,7 +377,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           decoration: BoxDecoration(
                             color: _selectedRole == 'organizer'
                                 ? const Color(0xFF6C63FF)
-                                    .withOpacity(0.2)
+                                    .withValues(alpha: 0.2)
                                 : const Color(0xFF1E1E2A),
                             borderRadius:
                                 BorderRadius.circular(12),
@@ -428,7 +428,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           decoration: BoxDecoration(
                             color: _selectedRole == 'admin'
                                 ? const Color(0xFF6C63FF)
-                                    .withOpacity(0.2)
+                                    .withValues(alpha: 0.2)
                                 : const Color(0xFF1E1E2A),
                             borderRadius:
                                 BorderRadius.circular(12),
