@@ -58,3 +58,7 @@ appium_tests/appium_server.log
 # Appium outputs
 **/screenshots/
 **/reports/
+
+# Web/Frontend related
+**/node_modules/
+**/dist/

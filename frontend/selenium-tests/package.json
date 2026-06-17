@@ -1,0 +1,13 @@
+{
+  "name": "campus-connect-selenium-tests",
+  "version": "1.0.0",
+  "description": "Selenium E2E tests for Campus Connect",
+  "type": "module",
+  "scripts": {
+    "test": "mocha tests/**/*.test.js --timeout 20000"
+  },
+  "devDependencies": {
+    "mocha": "^10.4.0",
+    "selenium-webdriver": "^4.20.0"
+  }
+}
