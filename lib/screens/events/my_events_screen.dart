@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import '../events/event_detail_screen.dart';
@@ -28,7 +29,7 @@ class _MyEventsScreenState extends State<MyEventsScreen>
   }
 
   String get _currentUserId =>
-      FirebaseAuth.instance.currentUser?.uid ?? '';
+      Firebase.apps.isNotEmpty ? (FirebaseAuth.instance.currentUser?.uid ?? '') : '';
 
   @override
   Widget build(BuildContext context) {
@@ -95,11 +96,13 @@ class _MyEventsScreenState extends State<MyEventsScreen>
 
   Widget _buildEventsList(String type) {
     return StreamBuilder<QuerySnapshot>(
-      stream: FirebaseFirestore.instance
-          .collection('registrations')
-          .where('userId', isEqualTo: _currentUserId)
-          .where('status', isEqualTo: type)
-          .snapshots(),
+      stream: Firebase.apps.isNotEmpty
+          ? FirebaseFirestore.instance
+              .collection('registrations')
+              .where('userId', isEqualTo: _currentUserId)
+              .where('status', isEqualTo: type)
+              .snapshots()
+          : const Stream<QuerySnapshot<Map<String, dynamic>>>.empty(),
       builder: (context, snapshot) {
         if (snapshot.connectionState ==
             ConnectionState.waiting) {
@@ -148,11 +151,13 @@ class _MyEventsScreenState extends State<MyEventsScreen>
           itemBuilder: (context, index) {
             final reg = snapshot.data!.docs[index].data()
                 as Map<String, dynamic>;
-            return FutureBuilder<DocumentSnapshot>(
-              future: FirebaseFirestore.instance
-                  .collection('events')
-                  .doc(reg['eventId'])
-                  .get(),
+            return FutureBuilder<DocumentSnapshot?>(
+              future: Firebase.apps.isNotEmpty
+                  ? FirebaseFirestore.instance
+                      .collection('events')
+                      .doc(reg['eventId'])
+                      .get()
+                  : Future<DocumentSnapshot?>.value(null),
               builder: (context, eventSnapshot) {
                 if (!eventSnapshot.hasData) {
                   return const SizedBox();

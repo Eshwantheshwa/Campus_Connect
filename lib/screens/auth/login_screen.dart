@@ -191,6 +191,7 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
               const SizedBox(height: 8),
               TextField(
+                key: const Key('loginEmailField'),
                 controller: _emailController,
                 keyboardType: TextInputType.emailAddress,
                 autofillHints: const [AutofillHints.email],
@@ -229,6 +230,7 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
               const SizedBox(height: 8),
               TextField(
+                key: const Key('loginPasswordField'),
                 controller: _passwordController,
                 obscureText: _obscurePassword,
                 autofillHints: const [AutofillHints.password],
@@ -309,6 +311,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 width: double.infinity,
                 height: 54,
                 child: ElevatedButton(
+                  key: const Key('loginSubmitButton'),
                   onPressed: _isLoading ? null : _login,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFF6C63FF),
@@ -342,6 +345,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 width: double.infinity,
                 height: 54,
                 child: OutlinedButton(
+                  key: const Key('loginRegisterButton'),
                   onPressed: () => Navigator.push(
                     context,
                     MaterialPageRoute(

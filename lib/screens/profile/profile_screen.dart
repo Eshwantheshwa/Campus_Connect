@@ -67,14 +67,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       child: Column(
                         children: [
                           GestureDetector(
-                            onTap: () => Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => EditProfileScreen(
-                                  userData: _userData ?? {},
+                            key: const Key('profileEditButton'),
+                            onTap: () async {
+                              await Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) => EditProfileScreen(
+                                    userData: _userData ?? {},
+                                  ),
                                 ),
-                              ),
-                            ),
+                              );
+                              _loadUserData();
+                            },
                             child: Stack(
                               children: [
                                 Container(
@@ -391,6 +395,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     SizedBox(
                       width: double.infinity,
                       child: OutlinedButton.icon(
+                        key: const Key('profileLogoutButton'),
                         onPressed: () async {
                           final navigator = Navigator.of(context);
                           await context

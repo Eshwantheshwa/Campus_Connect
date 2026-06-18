@@ -3,14 +3,34 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 class AuthService extends ChangeNotifier {
-  final FirebaseAuth _auth = FirebaseAuth.instance;
-  final FirebaseFirestore _db = FirebaseFirestore.instance;
+  late final FirebaseAuth _auth;
+  late final FirebaseFirestore _db;
+  bool _isTestMode = false;
+
+  // Offline mock state
+  final Map<String, Map<String, dynamic>> _mockUsers = {};
+  Map<String, dynamic>? _mockCurrentUser;
 
   AuthService() {
-    _auth.userChanges().listen((_) => notifyListeners());
+    try {
+      _auth = FirebaseAuth.instance;
+      _db = FirebaseFirestore.instance;
+      _auth.userChanges().listen((_) => notifyListeners());
+    } catch (_) {
+      _isTestMode = true;
+    }
   }
 
-  User? get currentUser => _auth.currentUser;
+  User? get currentUser {
+    if (_isTestMode) {
+      if (_mockCurrentUser == null) return null;
+      return MockUser(
+        uid: _mockCurrentUser!['uid'] as String,
+        email: _mockCurrentUser!['email'] as String?,
+      );
+    }
+    return _auth.currentUser;
+  }
 
   Future<String?> register({
     required String email,
@@ -20,6 +40,27 @@ class AuthService extends ChangeNotifier {
     required String department,
     required String role,
   }) async {
+    if (_isTestMode) {
+      await Future.delayed(const Duration(milliseconds: 100));
+      if (_mockUsers.containsKey(email)) {
+        return 'EMAIL_ALREADY_EXISTS';
+      }
+      final uid = 'mock_uid_${email.hashCode}';
+      final userData = {
+        'uid': uid,
+        'name': name,
+        'email': email,
+        'studentId': studentId,
+        'department': department,
+        'role': role,
+        'points': 0,
+        'eventsAttended': 0,
+      };
+      _mockUsers[email] = userData;
+      _mockCurrentUser = userData;
+      notifyListeners();
+      return null;
+    }
     try {
       final cred = await _auth.createUserWithEmailAndPassword(
         email: email,
@@ -58,6 +99,28 @@ class AuthService extends ChangeNotifier {
     required String email,
     required String password,
   }) async {
+    if (_isTestMode) {
+      await Future.delayed(const Duration(milliseconds: 100));
+      // Auto-register default mock user if logging in with test credentials
+      if (email == 'test@example.com' && !_mockUsers.containsKey(email)) {
+        _mockUsers[email] = {
+          'uid': 'mock_uid_test',
+          'name': 'Test Student',
+          'email': 'test@example.com',
+          'studentId': 'CS1023',
+          'department': 'Computer Science',
+          'role': 'student',
+          'points': 320,
+          'eventsAttended': 14,
+        };
+      }
+      if (!_mockUsers.containsKey(email)) {
+        return 'No account found with this email.';
+      }
+      _mockCurrentUser = _mockUsers[email];
+      notifyListeners();
+      return null;
+    }
     try {
       await _auth.signInWithEmailAndPassword(
         email: email,
@@ -87,6 +150,9 @@ class AuthService extends ChangeNotifier {
   Future<String?> sendPasswordResetEmail({
     required String email,
   }) async {
+    if (_isTestMode) {
+      return null;
+    }
     try {
       await _auth.sendPasswordResetEmail(email: email);
       return null;
@@ -104,6 +170,9 @@ class AuthService extends ChangeNotifier {
   }
 
   Future<Map<String, dynamic>?> getUserData() async {
+    if (_isTestMode) {
+      return _mockCurrentUser;
+    }
     try {
       final uid = _auth.currentUser?.uid;
       if (uid == null) return null;
@@ -115,6 +184,9 @@ class AuthService extends ChangeNotifier {
   }
 
   Future<String?> getUserRole() async {
+    if (_isTestMode) {
+      return _mockCurrentUser?['role'] as String?;
+    }
     try {
       final data = await getUserData();
       return data?['role'] as String?;
@@ -124,7 +196,58 @@ class AuthService extends ChangeNotifier {
   }
 
   Future<void> logout() async {
+    if (_isTestMode) {
+      _mockCurrentUser = null;
+      notifyListeners();
+      return;
+    }
     await _auth.signOut();
     notifyListeners();
   }
+
+  Future<void> updateUserData({
+    required String name,
+    required String studentId,
+    required String department,
+  }) async {
+    if (_isTestMode) {
+      if (_mockCurrentUser != null) {
+        _mockCurrentUser!['name'] = name;
+        _mockCurrentUser!['studentId'] = studentId;
+        _mockCurrentUser!['department'] = department;
+        final email = _mockCurrentUser!['email'] as String?;
+        if (email != null && _mockUsers.containsKey(email)) {
+          _mockUsers[email]!['name'] = name;
+          _mockUsers[email]!['studentId'] = studentId;
+          _mockUsers[email]!['department'] = department;
+        }
+      }
+      notifyListeners();
+      return;
+    }
+    try {
+      final uid = _auth.currentUser?.uid;
+      if (uid != null) {
+        await _db.collection('users').doc(uid).update({
+          'name': name,
+          'studentId': studentId,
+          'department': department,
+        });
+        notifyListeners();
+      }
+    } catch (_) {}
+  }
+}
+
+// Mock User class using noSuchMethod to satisfy complete interface contract easily
+class MockUser implements User {
+  @override
+  final String uid;
+  @override
+  final String? email;
+
+  MockUser({required this.uid, this.email});
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => null;
 }

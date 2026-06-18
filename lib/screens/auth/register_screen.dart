@@ -113,6 +113,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   }
 
   Widget _buildInput({
+    Key? fieldKey,
     required TextEditingController controller,
     required String label,
     required String hint,
@@ -134,6 +135,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
         ),
         const SizedBox(height: 8),
         TextField(
+          key: fieldKey,
           controller: controller,
           obscureText: isPassword ? _obscurePassword : false,
           keyboardType: keyboardType,
@@ -319,6 +321,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     // Student
                     Expanded(
                       child: GestureDetector(
+                        key: const Key('registerRoleStudentButton'),
                         onTap: () => setState(
                             () => _selectedRole = 'student'),
                         child: Container(
@@ -369,6 +372,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     // Organizer
                     Expanded(
                       child: GestureDetector(
+                        key: const Key('registerRoleOrganizerButton'),
                         onTap: () => setState(
                             () => _selectedRole = 'organizer'),
                         child: Container(
@@ -420,6 +424,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     // Admin
                     Expanded(
                       child: GestureDetector(
+                        key: const Key('registerRoleAdminButton'),
                         onTap: () => setState(
                             () => _selectedRole = 'admin'),
                         child: Container(
@@ -473,6 +478,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 const SizedBox(height: 20),
 
                 _buildInput(
+                  fieldKey: const Key('registerNameField'),
                   controller: _nameController,
                   label: 'Full Name',
                   hint: 'Enter your full name',
@@ -480,6 +486,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   autofillHints: const [AutofillHints.name],
                 ),
                 _buildInput(
+                  fieldKey: const Key('registerStudentIdField'),
                   controller: _studentIdController,
                   label: _selectedRole == 'student'
                       ? 'Student ID'
@@ -490,6 +497,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   icon: Icons.badge_outlined,
                 ),
                 _buildInput(
+                  fieldKey: const Key('registerEmailField'),
                   controller: _emailController,
                   label: 'Email Address',
                   hint: 'Enter your email',
@@ -498,6 +506,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   autofillHints: const [AutofillHints.email],
                 ),
                 _buildInput(
+                  fieldKey: const Key('registerPasswordField'),
                   controller: _passwordController,
                   label: 'Password',
                   hint: '••••••••',
@@ -572,6 +581,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   width: double.infinity,
                   height: 54,
                   child: ElevatedButton(
+                    key: const Key('registerSubmitButton'),
                     onPressed: _isLoading ? null : _register,
                     style: ElevatedButton.styleFrom(
                       backgroundColor:

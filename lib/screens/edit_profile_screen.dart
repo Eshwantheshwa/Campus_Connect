@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../services/auth_service.dart';
 
 class EditProfileScreen extends StatefulWidget {
   final Map<String, dynamic> userData;
@@ -206,9 +208,13 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                     ? null
                     : () async {
                         final navigator = Navigator.of(context);
+                        final auth = context.read<AuthService>();
                         setState(() => _isLoading = true);
-                        await Future.delayed(
-                            const Duration(seconds: 1));
+                        await auth.updateUserData(
+                          name: _nameController.text,
+                          studentId: _studentIdController.text,
+                          department: _selectedDepartment,
+                        );
                         navigator.pop();
                       },
                 style: ElevatedButton.styleFrom(

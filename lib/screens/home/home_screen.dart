@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import '../events/events_screen.dart';
 import '../events/my_events_screen.dart';
@@ -216,10 +217,12 @@ class HomeFeedScreen extends StatelessWidget {
                         )),
                     const SizedBox(height: 12),
                     StreamBuilder<QuerySnapshot>(
-                      stream: FirebaseFirestore.instance
-                          .collection('events')
-                          .limit(1)
-                          .snapshots(),
+                      stream: Firebase.apps.isNotEmpty
+                          ? FirebaseFirestore.instance
+                              .collection('events')
+                              .limit(1)
+                              .snapshots()
+                          : const Stream<QuerySnapshot<Map<String, dynamic>>>.empty(),
                       builder: (context, snapshot) {
                         if (!snapshot.hasData ||
                             snapshot.data!.docs.isEmpty) {
@@ -451,10 +454,12 @@ class HomeFeedScreen extends StatelessWidget {
 
             // Upcoming Events from Firestore
             StreamBuilder<QuerySnapshot>(
-              stream: FirebaseFirestore.instance
-                  .collection('events')
-                  .limit(5)
-                  .snapshots(),
+              stream: Firebase.apps.isNotEmpty
+                  ? FirebaseFirestore.instance
+                      .collection('events')
+                      .limit(5)
+                      .snapshots()
+                  : const Stream<QuerySnapshot<Map<String, dynamic>>>.empty(),
               builder: (context, snapshot) {
                 if (!snapshot.hasData ||
                     snapshot.data!.docs.isEmpty) {

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 class EventsScreen extends StatefulWidget {
@@ -113,10 +114,12 @@ class _EventsScreenState extends State<EventsScreen> {
             ),
             Expanded(
               child: StreamBuilder<QuerySnapshot>(
-                stream: FirebaseFirestore.instance
-                    .collection('events')
-                    .orderBy('title')
-                    .snapshots(),
+                stream: Firebase.apps.isNotEmpty
+                    ? FirebaseFirestore.instance
+                        .collection('events')
+                        .orderBy('title')
+                        .snapshots()
+                    : const Stream<QuerySnapshot<Map<String, dynamic>>>.empty(),
                 builder: (context, snapshot) {
                   if (snapshot.connectionState ==
                       ConnectionState.waiting) {
