@@ -1,0 +1,62 @@
+name: Selenium Web E2E Tests
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  selenium-tests:
+    name: 🌐 Run Selenium Web E2E Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+          cache: 'npm'
+          cache-dependency-path: 'frontend/package.json'
+
+      - name: Install Frontend Dependencies
+        run: npm install
+        working-directory: frontend
+
+      - name: Build React Application
+        run: npm run build
+        working-directory: frontend
+
+      - name: Install Selenium Test Dependencies
+        run: npm install
+        working-directory: frontend/selenium-tests
+
+      - name: Start Development Server for Testing
+        run: npm run dev &
+        working-directory: frontend
+
+      - name: Verify Local Server Availability
+        run: |
+          echo "Waiting for local dev server to start..."
+          npx wait-on http://localhost:5173/Campus_Connect/ -t 30000
+          echo "Local dev server is running!"
+        working-directory: frontend
+
+      - name: Run Selenium E2E Tests
+        run: npm run test
+        working-directory: frontend/selenium-tests
+        env:
+          CI: true
+          TEST_URL: http://localhost:5173/Campus_Connect/#/login
+
+      - name: Upload Selenium HTML Test Report 📊
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: selenium-test-report
+          path: frontend/selenium-tests/reports/
+          retention-days: 7
