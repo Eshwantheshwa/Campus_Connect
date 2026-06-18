@@ -1,0 +1,136 @@
+name: Campus Connect Unified CI/CD
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  flutter-tests:
+    name: 🧪 Flutter Unit & Widget Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'zulu'
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Run Tests
+        run: flutter test
+
+  selenium-tests:
+    name: 🌐 Selenium Web E2E Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+          cache: 'npm'
+          cache-dependency-path: 'frontend/package.json'
+
+      - name: Install Frontend Dependencies
+        run: npm install
+        working-directory: frontend
+
+      - name: Build React Application
+        run: npm run build
+        working-directory: frontend
+
+      - name: Install Selenium Test Dependencies
+        run: npm install
+        working-directory: frontend/selenium-tests
+
+      - name: Start Development Server for Testing
+        run: npm run dev &
+        working-directory: frontend
+
+      - name: Verify Local Server Availability
+        run: |
+          echo "Waiting for local dev server to start..."
+          npx wait-on http://localhost:5173/Campus_Connect/ -t 30000
+          echo "Local dev server is running!"
+        working-directory: frontend
+
+      - name: Run Selenium E2E Tests
+        run: npm run test
+        working-directory: frontend/selenium-tests
+        env:
+          CI: true
+          TEST_URL: http://localhost:5173/Campus_Connect/#/login
+
+  appium-mobile-tests:
+    name: 📱 Appium Simulated Mobile E2E Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+          cache: 'pip'
+
+      - name: Install Appium Client Dependencies
+        run: |
+          pip install --upgrade pip
+          pip install -r requirements.txt
+        working-directory: appium_mobile_tests
+
+      - name: Run Appium Tests in Simulation Mode
+        run: python run_tests.py --simulate
+        working-directory: appium_mobile_tests
+
+  deploy:
+    name: 🚀 Build & Deploy to GitHub Pages
+    runs-on: ubuntu-latest
+    needs: [flutter-tests, selenium-tests, appium-mobile-tests]
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'zulu'
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build Web App
+        run: flutter build web --base-href "/Campus_Connect/"
+
+      - name: Deploy to GitHub Pages 🚀
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          branch: gh-pages
+          folder: build/web
