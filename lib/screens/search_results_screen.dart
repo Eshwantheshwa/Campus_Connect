@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'events/event_detail_screen.dart';
 
 class SearchResultsScreen extends StatefulWidget {
@@ -19,52 +20,10 @@ class _SearchResultsScreenState
   late TabController _tabController;
   late TextEditingController _searchController;
 
-  final List<Map<String, dynamic>> _events = [
-    {
-      'icon': Icons.computer_rounded,
-      'title': 'Hackathon 2025',
-      'date': 'May 15–16',
-      'venue': 'CSE Block B',
-      'color': Color(0xFF6C63FF),
-      'tag': 'Tech',
-    },
-    {
-      'icon': Icons.camera_alt_rounded,
-      'title': 'Photography Workshop',
-      'date': 'May 18',
-      'venue': 'Media Lab',
-      'color': Color(0xFFFF6B6B),
-      'tag': 'Arts',
-    },
-    {
-      'icon': Icons.music_note_rounded,
-      'title': 'Cultural Night 2025',
-      'date': 'May 20',
-      'venue': 'Main Hall',
-      'color': Color(0xFFFFD166),
-      'tag': 'Social',
-    },
-  ];
-
-  final List<Map<String, dynamic>> _clubs = [
-    {
-      'icon': Icons.computer_rounded,
-      'name': 'CS Club',
-      'members': 248,
-      'color': Color(0xFF6C63FF),
-    },
-    {
-      'icon': Icons.camera_alt_rounded,
-      'name': 'Photography Club',
-      'members': 132,
-      'color': Color(0xFFFFD166),
-    },
-  ];
-
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 3, vsync: this);
+    _tabController = TabController(length: 2, vsync: this);
     _searchController =
         TextEditingController(text: widget.initialQuery);
   }
@@ -76,12 +35,25 @@ class _SearchResultsScreenState
     super.dispose();
   }
 
-  List<Map<String, dynamic>> get _filteredEvents {
-    if (_searchController.text.isEmpty) return _events;
-    return _events.where((e) => (e['title'] as String)
-        .toLowerCase()
-        .contains(_searchController.text.toLowerCase()))
-        .toList();
+  IconData _getIconForString(String? iconName) {
+    switch (iconName) {
+      case 'computer': return Icons.computer_rounded;
+      case 'theater': return Icons.theater_comedy_rounded;
+      case 'sports': return Icons.sports_soccer_rounded;
+      case 'camera': return Icons.camera_alt_rounded;
+      case 'music': return Icons.music_note_rounded;
+      case 'rocket': return Icons.rocket_launch_rounded;
+      default: return Icons.event_rounded;
+    }
+  }
+
+  Color _getColorForString(String? colorString) {
+    try {
+      if (colorString != null && colorString.isNotEmpty) {
+        return Color(int.parse(colorString.replaceFirst('#', '0xFF')));
+      }
+    } catch (_) {}
+    return const Color(0xFF6C63FF);
   }
 
   @override
@@ -122,195 +94,223 @@ class _SearchResultsScreenState
           indicatorColor: const Color(0xFF6C63FF),
           labelColor: const Color(0xFF6C63FF),
           unselectedLabelColor: const Color(0xFF9898B8),
-          tabs: [
-            Tab(text:
-                'Events (${_filteredEvents.length})'),
-            Tab(text: 'Clubs (${_clubs.length})'),
-            const Tab(text: 'People'),
+          tabs: const [
+            Tab(text: 'Events'),
+            Tab(text: 'Clubs'),
           ],
         ),
       ),
-      body: TabBarView(
-        controller: _tabController,
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 800),
+          child: TabBarView(
+            controller: _tabController,
         children: [
           // Events Tab
-          _filteredEvents.isEmpty
-              ? const Center(
-                  child: Text('No events found',
-                    style: TextStyle(
-                        color: Color(0xFF5A5A78))))
-              : ListView.builder(
-                  padding: const EdgeInsets.all(20),
-                  itemCount: _filteredEvents.length,
-                  itemBuilder: (context, index) {
-                    final event = _filteredEvents[index];
-                    return GestureDetector(
-                      onTap: () => Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) =>
-                              EventDetailScreen(event: event),
-                        ),
-                      ),
-                      child: Container(
-                        margin:
-                            const EdgeInsets.only(bottom: 12),
-                        padding: const EdgeInsets.all(14),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFF1E1E2A),
-                          borderRadius:
-                              BorderRadius.circular(16),
-                          border: Border.all(
-                              color: const Color(0xFF2E2E42)),
-                        ),
-                        child: Row(
-                          children: [
-                            Container(
-                              width: 48, height: 48,
-                              decoration: BoxDecoration(
-                                color: (event['color'] as Color)
-                                    .withValues(alpha: 0.15),
-                                borderRadius:
-                                    BorderRadius.circular(14),
-                              ),
-                              child: Icon(
-                                event['icon'] as IconData,
-                                color: event['color'] as Color,
-                                size: 24,
-                              ),
-                            ),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment:
-                                    CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    event['title'] as String,
-                                    style: const TextStyle(
-                                      color: Colors.white,
-                                      fontSize: 13,
-                                      fontWeight:
-                                          FontWeight.w600,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 4),
-                                  Text(
-                                    '${event['date']} • ${event['venue']}',
-                                    style: const TextStyle(
-                                      color: Color(0xFF9898B8),
-                                      fontSize: 11,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            Container(
-                              padding:
-                                  const EdgeInsets.symmetric(
-                                horizontal: 10,
-                                vertical: 4,
-                              ),
-                              decoration: BoxDecoration(
-                                color: (event['color'] as Color)
-                                    .withValues(alpha: 0.15),
-                                borderRadius:
-                                    BorderRadius.circular(20),
-                              ),
-                              child: Text(
-                                event['tag'] as String,
-                                style: TextStyle(
-                                  color:
-                                      event['color'] as Color,
-                                  fontSize: 10,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    );
-                  },
-                ),
+          StreamBuilder<QuerySnapshot>(
+            stream: FirebaseFirestore.instance.collection('events').snapshots(),
+            builder: (context, snapshot) {
+              if (snapshot.connectionState == ConnectionState.waiting) {
+                return const Center(child: CircularProgressIndicator(color: Color(0xFF6C63FF)));
+              }
+              final query = _searchController.text.toLowerCase();
+              final allDocs = snapshot.data?.docs ?? [];
+              final filteredEvents = allDocs.where((doc) {
+                final data = doc.data() as Map<String, dynamic>;
+                final title = (data['title'] ?? '').toString().toLowerCase();
+                final tag = (data['tag'] ?? '').toString().toLowerCase();
+                return query.isEmpty || title.contains(query) || tag.contains(query);
+              }).toList();
 
-          // Clubs Tab
-          ListView.builder(
-            padding: const EdgeInsets.all(20),
-            itemCount: _clubs.length,
-            itemBuilder: (context, index) {
-              final club = _clubs[index];
-              return Container(
-                margin: const EdgeInsets.only(bottom: 12),
-                padding: const EdgeInsets.all(14),
-                decoration: BoxDecoration(
-                  color: const Color(0xFF1E1E2A),
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(
-                      color: const Color(0xFF2E2E42)),
-                ),
-                child: Row(
-                  children: [
-                    Container(
-                      width: 48, height: 48,
-                      decoration: BoxDecoration(
-                        color: (club['color'] as Color)
-                            .withValues(alpha: 0.15),
-                        borderRadius:
-                            BorderRadius.circular(14),
-                      ),
-                      child: Icon(
-                        club['icon'] as IconData,
-                        color: club['color'] as Color,
-                        size: 24,
+              if (filteredEvents.isEmpty) {
+                return const Center(
+                    child: Text('No events found', style: TextStyle(color: Color(0xFF5A5A78))));
+              }
+
+              return ListView.builder(
+                padding: const EdgeInsets.all(20),
+                itemCount: filteredEvents.length,
+                itemBuilder: (context, index) {
+                  final doc = filteredEvents[index];
+                  final event = doc.data() as Map<String, dynamic>;
+                  event['id'] = doc.id; // required for detail screen updates
+                  
+                  final title = event['title'] ?? 'Untitled';
+                  final date = event['date'] ?? 'TBA';
+                  final venue = event['venue'] ?? 'TBA';
+                  final tag = event['tag'] ?? 'Event';
+                  final color = _getColorForString(event['color']);
+                  final icon = _getIconForString(event['icon']);
+
+                  return GestureDetector(
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => EventDetailScreen(event: event),
                       ),
                     ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment:
-                            CrossAxisAlignment.start,
+                    child: Container(
+                      margin: const EdgeInsets.only(bottom: 12),
+                      padding: const EdgeInsets.all(14),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF1E1E2A),
+                        borderRadius: BorderRadius.circular(16),
+                        border: Border.all(color: const Color(0xFF2E2E42)),
+                      ),
+                      child: Row(
                         children: [
-                          Text(club['name'] as String,
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 13,
-                              fontWeight: FontWeight.w600,
-                            )),
-                          Text(
-                            '${club['members']} members',
-                            style: const TextStyle(
-                                color: Color(0xFF9898B8),
-                                fontSize: 11)),
+                          Container(
+                            width: 48,
+                            height: 48,
+                            decoration: BoxDecoration(
+                              color: color.withOpacity(0.15),
+                              borderRadius: BorderRadius.circular(14),
+                            ),
+                            child: Icon(icon, color: color, size: 24),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  title,
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                                const SizedBox(height: 4),
+                                Text(
+                                  '$date • $venue',
+                                  style: const TextStyle(
+                                    color: Color(0xFF9898B8),
+                                    fontSize: 11,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 4,
+                            ),
+                            decoration: BoxDecoration(
+                              color: color.withOpacity(0.15),
+                              borderRadius: BorderRadius.circular(20),
+                            ),
+                            child: Text(
+                              tag,
+                              style: TextStyle(
+                                color: color,
+                                fontSize: 10,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
                         ],
                       ),
                     ),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 14, vertical: 7),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFF6C63FF),
-                        borderRadius:
-                            BorderRadius.circular(20),
-                      ),
-                      child: const Text('+ Join',
-                        style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600)),
-                    ),
-                  ],
-                ),
+                  );
+                },
               );
             },
           ),
 
-          // People Tab
-          const Center(
-            child: Text('Search for people coming soon',
-              style: TextStyle(color: Color(0xFF5A5A78))),
+          // Clubs Tab
+          StreamBuilder<QuerySnapshot>(
+            stream: FirebaseFirestore.instance.collection('clubs').snapshots(),
+            builder: (context, snapshot) {
+              if (snapshot.connectionState == ConnectionState.waiting) {
+                return const Center(child: CircularProgressIndicator(color: Color(0xFF6C63FF)));
+              }
+              final query = _searchController.text.toLowerCase();
+              final allDocs = snapshot.data?.docs ?? [];
+              final filteredClubs = allDocs.where((doc) {
+                final data = doc.data() as Map<String, dynamic>;
+                final name = (data['name'] ?? '').toString().toLowerCase();
+                return query.isEmpty || name.contains(query);
+              }).toList();
+
+              if (filteredClubs.isEmpty) {
+                return const Center(
+                    child: Text('No clubs found', style: TextStyle(color: Color(0xFF5A5A78))));
+              }
+
+              return ListView.builder(
+                padding: const EdgeInsets.all(20),
+                itemCount: filteredClubs.length,
+                itemBuilder: (context, index) {
+                  final doc = filteredClubs[index];
+                  final club = doc.data() as Map<String, dynamic>;
+                  final name = club['name'] ?? 'Club';
+                  final members = club['members'] ?? 0;
+                  final color = _getColorForString(club['color']);
+                  final icon = _getIconForString(club['icon']);
+
+                  return Container(
+                    margin: const EdgeInsets.only(bottom: 12),
+                    padding: const EdgeInsets.all(14),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF1E1E2A),
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(color: const Color(0xFF2E2E42)),
+                    ),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 48,
+                          height: 48,
+                          decoration: BoxDecoration(
+                            color: color.withOpacity(0.15),
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                          child: Icon(icon, color: color, size: 24),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(name,
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w600,
+                                  )),
+                              Text(
+                                  '$members members',
+                                  style: const TextStyle(
+                                      color: Color(0xFF9898B8),
+                                      fontSize: 11)),
+                            ],
+                          ),
+                        ),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 14, vertical: 7),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFF6C63FF),
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: const Text('+ Join',
+                              style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600)),
+                        ),
+                      ],
+                    ),
+                  );
+                },
+              );
+            },
           ),
         ],
+      ),
+        ),
       ),
     );
   }

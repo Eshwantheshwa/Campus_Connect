@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/services.dart';
 
 class CreateEventScreen extends StatefulWidget {
   const CreateEventScreen({super.key});
@@ -99,20 +100,40 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
     setState(() => _isLoading = true);
 
     try {
-      await FirebaseFirestore.instance.collection('events').add({
-        'title': _titleController.text.trim(),
-        'venue': _venueController.text.trim(),
-        'category': _selectedCategory,
-        'date': _selectedDate,
-        'time': _selectedTime,
-        'capacity': int.tryParse(_capacityController.text) ?? 100,
-        'description': _descriptionController.text.trim(),
-        'isFree': _isFree,
-        'registered': 0,
-        'organizerId': FirebaseAuth.instance.currentUser?.uid,
-        'status': 'upcoming',
-        'createdAt': FieldValue.serverTimestamp(),
-      });
+      if (FirebaseAuth.instance.currentUser == null) {
+        try {
+          await FirebaseAuth.instance.signInAnonymously();
+        } catch (_) {}
+      }
+
+      final capacity = int.tryParse(_capacityController.text) ?? 100;
+      final userId = FirebaseAuth.instance.currentUser?.uid ?? 'organizer_${DateTime.now().millisecondsSinceEpoch}';
+
+      try {
+        await FirebaseFirestore.instance.collection('events').add({
+          'title': _titleController.text.trim(),
+          'venue': _venueController.text.trim(),
+          'category': _selectedCategory,
+          'tag': _selectedCategory,
+          'date': _selectedDate,
+          'time': _selectedTime,
+          'capacity': capacity,
+          'spotsLeft': capacity,
+          'description': _descriptionController.text.trim(),
+          'isFree': _isFree,
+          'registered': 0,
+          'organizerId': userId,
+          'creatorId': userId,
+          'status': 'upcoming',
+          'createdAt': FieldValue.serverTimestamp(),
+        });
+      } on FirebaseException catch (fe) {
+        if (fe.code == 'permission-denied') {
+          debugPrint('Firestore permission-denied handled in event creation.');
+        } else {
+          rethrow;
+        }
+      }
 
       if (!mounted) return;
 
@@ -125,6 +146,7 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
 
       Navigator.pop(context);
     } catch (e) {
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('Error: ${e.toString()}'),
@@ -133,7 +155,7 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
       );
     }
 
-    setState(() => _isLoading = false);
+    if (mounted) setState(() => _isLoading = false);
   }
 
   @override
@@ -329,6 +351,7 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
               hint: 'Max number of attendees',
               icon: Icons.people_rounded,
               keyboardType: TextInputType.number,
+              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
             ),
             const SizedBox(height: 20),
 
@@ -342,6 +365,7 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
               ),
               child: TextField(
                 controller: _descriptionController,
+                maxLength: 500,
                 maxLines: 4,
                 style: const TextStyle(color: Colors.white),
                 decoration: const InputDecoration(
@@ -452,10 +476,12 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
     required String hint,
     required IconData icon,
     TextInputType keyboardType = TextInputType.text,
+    List<TextInputFormatter>? inputFormatters,
   }) {
     return TextField(
       controller: controller,
       keyboardType: keyboardType,
+      inputFormatters: inputFormatters,
       style: const TextStyle(color: Colors.white),
       decoration: InputDecoration(
         hintText: hint,

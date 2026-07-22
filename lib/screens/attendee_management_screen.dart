@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 class AttendeeManagementScreen extends StatefulWidget {
   final Map<String, dynamic> event;
@@ -16,56 +17,12 @@ class _AttendeeManagementScreenState
     extends State<AttendeeManagementScreen> {
   final _searchController = TextEditingController();
 
-  final List<Map<String, dynamic>> _attendees = [
-    {
-      'name': 'Arjun Kumar',
-      'dept': 'CS',
-      'team': 'ByteForce',
-      'status': 'Checked In',
-      'statusColor': Color(0xFF43E8A0),
-      'color': Color(0xFF6C63FF),
-    },
-    {
-      'name': 'Priya Raj',
-      'dept': 'ECE',
-      'team': 'DataKings',
-      'status': 'Pending',
-      'statusColor': Color(0xFFFFD166),
-      'color': Color(0xFFFF6B6B),
-    },
-    {
-      'name': 'Sanjay K',
-      'dept': 'IT',
-      'team': 'CloudBurst',
-      'status': 'Checked In',
-      'statusColor': Color(0xFF43E8A0),
-      'color': Color(0xFF43E8A0),
-    },
-    {
-      'name': 'Meena S',
-      'dept': 'Mech',
-      'team': 'RoboTeam',
-      'status': 'Absent',
-      'statusColor': Color(0xFFFF6B6B),
-      'color': Color(0xFFFFD166),
-    },
-    {
-      'name': 'Rahul P',
-      'dept': 'CS',
-      'team': 'DevHawks',
-      'status': 'Pending',
-      'statusColor': Color(0xFFFFD166),
-      'color': Color(0xFF6C63FF),
-    },
+  final List<Color> _colors = const [
+    Color(0xFF6C63FF),
+    Color(0xFFFF6B6B),
+    Color(0xFF43E8A0),
+    Color(0xFFFFD166),
   ];
-
-  List<Map<String, dynamic>> get _filtered {
-    if (_searchController.text.isEmpty) return _attendees;
-    return _attendees.where((a) => (a['name'] as String)
-        .toLowerCase()
-        .contains(_searchController.text.toLowerCase()))
-        .toList();
-  }
 
   @override
   void dispose() {
@@ -75,9 +32,7 @@ class _AttendeeManagementScreenState
 
   @override
   Widget build(BuildContext context) {
-    final checkedIn = _attendees
-        .where((a) => a['status'] == 'Checked In')
-        .length;
+    final eventId = widget.event['id'] ?? '';
 
     return Scaffold(
       backgroundColor: const Color(0xFF0F0F13),
@@ -117,167 +72,217 @@ class _AttendeeManagementScreenState
           ),
         ],
       ),
-      body: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.all(20),
-            child: Column(
-              children: [
-                // Stats
-                Row(
+      body: StreamBuilder<QuerySnapshot>(
+        stream: FirebaseFirestore.instance
+            .collection('registrations')
+            .where('eventId', isEqualTo: eventId)
+            .snapshots(),
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return const Center(
+              child: CircularProgressIndicator(
+                color: Color(0xFF6C63FF),
+              ),
+            );
+          }
+
+          final docs = snapshot.data?.docs ?? [];
+          final allAttendees = docs.map((doc) {
+            final data = doc.data() as Map<String, dynamic>;
+            final isPresent = data['isPresent'] as bool? ?? false;
+            return {
+              'id': doc.id,
+              'name': data['userName'] ?? data['teamName'] ?? 'Attendee',
+              'dept': data['userDept'] ?? 'CS',
+              'team': data['teamName'] ?? 'No Team',
+              'status': isPresent ? 'Checked In' : 'Pending',
+              'statusColor': isPresent ? const Color(0xFF43E8A0) : const Color(0xFFFFD166),
+              'isPresent': isPresent,
+            };
+          }).toList();
+
+          final query = _searchController.text.toLowerCase();
+          final filtered = allAttendees.where((a) {
+            return query.isEmpty ||
+                (a['name'] as String).toLowerCase().contains(query) ||
+                (a['team'] as String).toLowerCase().contains(query);
+          }).toList();
+
+          final checkedIn = allAttendees.where((a) => a['isPresent'] == true).length;
+
+          return Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.all(20),
+                child: Column(
                   children: [
-                    _buildStatCard(
-                        '${_attendees.length}',
-                        'Total',
-                        const Color(0xFF6C63FF)),
-                    const SizedBox(width: 10),
-                    _buildStatCard(
-                        '$checkedIn',
-                        'Checked In',
-                        const Color(0xFF43E8A0)),
-                    const SizedBox(width: 10),
-                    _buildStatCard(
-                        '${_attendees.length - checkedIn}',
-                        'Pending',
-                        const Color(0xFFFFD166)),
+                    // Stats
+                    Row(
+                      children: [
+                        _buildStatCard(
+                            '${allAttendees.length}',
+                            'Total',
+                            const Color(0xFF6C63FF)),
+                        const SizedBox(width: 10),
+                        _buildStatCard(
+                            '$checkedIn',
+                            'Checked In',
+                            const Color(0xFF43E8A0)),
+                        const SizedBox(width: 10),
+                        _buildStatCard(
+                            '${allAttendees.length - checkedIn}',
+                            'Pending',
+                            const Color(0xFFFFD166)),
+                      ],
+                    ),
+                    const SizedBox(height: 14),
+
+                    // Search
+                    Container(
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF1E1E2A),
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(
+                            color: const Color(0xFF2E2E42)),
+                      ),
+                      child: TextField(
+                        controller: _searchController,
+                        onChanged: (_) => setState(() {}),
+                        style: const TextStyle(color: Colors.white),
+                        decoration: const InputDecoration(
+                          hintText: 'Search attendee...',
+                          hintStyle: TextStyle(
+                              color: Color(0xFF5A5A78)),
+                          prefixIcon: Icon(Icons.search_rounded,
+                              color: Color(0xFF5A5A78)),
+                          border: InputBorder.none,
+                          contentPadding: EdgeInsets.symmetric(
+                              vertical: 14),
+                        ),
+                      ),
+                    ),
                   ],
                 ),
-                const SizedBox(height: 14),
+              ),
 
-                // Search
-                Container(
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF1E1E2A),
-                    borderRadius: BorderRadius.circular(14),
-                    border: Border.all(
-                        color: const Color(0xFF2E2E42)),
-                  ),
-                  child: TextField(
-                    controller: _searchController,
-                    onChanged: (_) => setState(() {}),
-                    style: const TextStyle(color: Colors.white),
-                    decoration: const InputDecoration(
-                      hintText: 'Search attendee...',
-                      hintStyle: TextStyle(
-                          color: Color(0xFF5A5A78)),
-                      prefixIcon: Icon(Icons.search_rounded,
-                          color: Color(0xFF5A5A78)),
-                      border: InputBorder.none,
-                      contentPadding: EdgeInsets.symmetric(
-                          vertical: 14),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
+              // Attendee List
+              Expanded(
+                child: filtered.isEmpty
+                    ? const Center(
+                        child: Text(
+                          'No attendees found',
+                          style: TextStyle(color: Color(0xFF5A5A78)),
+                        ),
+                      )
+                    : ListView.builder(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 20),
+                        itemCount: filtered.length,
+                        itemBuilder: (context, index) {
+                          final attendee = filtered[index];
+                          final name = attendee['name'] as String;
+                          final color = _colors[name.hashCode % _colors.length];
 
-          // Attendee List
-          Expanded(
-            child: ListView.builder(
-              padding: const EdgeInsets.symmetric(
-                  horizontal: 20),
-              itemCount: _filtered.length,
-              itemBuilder: (context, index) {
-                final attendee = _filtered[index];
-                return Container(
-                  margin: const EdgeInsets.only(bottom: 10),
-                  padding: const EdgeInsets.all(14),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF1E1E2A),
-                    borderRadius: BorderRadius.circular(14),
-                    border: Border.all(
-                        color: const Color(0xFF2E2E42)),
-                  ),
-                  child: Row(
-                    children: [
-                      Container(
-                        width: 44, height: 44,
-                        decoration: BoxDecoration(
-                          color: (attendee['color'] as Color)
-                              .withValues(alpha: 0.2),
-                          borderRadius:
-                              BorderRadius.circular(14),
-                        ),
-                        child: Center(
-                          child: Text(
-                            (attendee['name'] as String)
-                                .substring(0, 2)
-                                .toUpperCase(),
-                            style: TextStyle(
-                              color:
-                                  attendee['color'] as Color,
-                              fontSize: 14,
-                              fontWeight: FontWeight.w700,
+                          return Container(
+                            margin: const EdgeInsets.only(bottom: 10),
+                            padding: const EdgeInsets.all(14),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFF1E1E2A),
+                              borderRadius: BorderRadius.circular(14),
+                              border: Border.all(
+                                  color: const Color(0xFF2E2E42)),
                             ),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment:
-                              CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              attendee['name'] as String,
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 13,
-                                fontWeight: FontWeight.w600,
-                              ),
+                            child: Row(
+                              children: [
+                                Container(
+                                  width: 44, height: 44,
+                                  decoration: BoxDecoration(
+                                    color: color.withValues(alpha: 0.2),
+                                    borderRadius:
+                                        BorderRadius.circular(14),
+                                  ),
+                                  child: Center(
+                                    child: Text(
+                                      name.length >= 2
+                                          ? name.substring(0, 2).toUpperCase()
+                                          : name.toUpperCase(),
+                                      style: TextStyle(
+                                        color: color,
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        name,
+                                        style: const TextStyle(
+                                          color: Colors.white,
+                                          fontSize: 13,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 3),
+                                      Text(
+                                        '${attendee['dept']} • ${attendee['team']}',
+                                        style: const TextStyle(
+                                            color: Color(0xFF9898B8),
+                                            fontSize: 11),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                GestureDetector(
+                                  onTap: () async {
+                                    final isPresent = attendee['isPresent'] as bool;
+                                    await FirebaseFirestore.instance
+                                        .collection('registrations')
+                                        .doc(attendee['id'] as String)
+                                        .update({
+                                      'isPresent': !isPresent,
+                                    });
+                                  },
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 10, vertical: 5),
+                                    decoration: BoxDecoration(
+                                      color: (attendee['statusColor']
+                                              as Color)
+                                          .withValues(alpha: 0.15),
+                                      borderRadius:
+                                          BorderRadius.circular(20),
+                                      border: Border.all(
+                                        color: (attendee['statusColor']
+                                                as Color)
+                                            .withValues(alpha: 0.3),
+                                      ),
+                                    ),
+                                    child: Text(
+                                      attendee['status'] as String,
+                                      style: TextStyle(
+                                        color: attendee['statusColor']
+                                            as Color,
+                                        fontSize: 10,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
-                            const SizedBox(height: 3),
-                            Text(
-                              '${attendee['dept']} • ${attendee['team']}',
-                              style: const TextStyle(
-                                  color: Color(0xFF9898B8),
-                                  fontSize: 11),
-                            ),
-                          ],
-                        ),
-                      ),
-                      GestureDetector(
-                        onTap: () {
-                          setState(() {
-                            attendee['status'] = 'Checked In';
-                            attendee['statusColor'] =
-                                const Color(0xFF43E8A0);
-                          });
+                          );
                         },
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 10, vertical: 5),
-                          decoration: BoxDecoration(
-                            color: (attendee['statusColor']
-                                    as Color)
-                                .withValues(alpha: 0.15),
-                            borderRadius:
-                                BorderRadius.circular(20),
-                            border: Border.all(
-                              color: (attendee['statusColor']
-                                      as Color)
-                                  .withValues(alpha: 0.3),
-                            ),
-                          ),
-                          child: Text(
-                            attendee['status'] as String,
-                            style: TextStyle(
-                              color: attendee['statusColor']
-                                  as Color,
-                              fontSize: 10,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ),
                       ),
-                    ],
-                  ),
-                );
-              },
-            ),
-          ),
-        ],
+              ),
+            ],
+          );
+        },
       ),
     );
   }

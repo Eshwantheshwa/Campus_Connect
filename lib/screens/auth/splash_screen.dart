@@ -5,7 +5,6 @@ import 'login_screen.dart';
 import 'onboarding_screen.dart';
 import '../home/home_screen.dart';
 import '../organizer/organizer_dashboard.dart';
-import '../admin/admin_dashboard.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -58,11 +57,6 @@ class _SplashScreenState extends State<SplashScreen>
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(builder: (_) => const OrganizerDashboard()),
-      );
-    } else if (role == 'admin') {
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (_) => const AdminDashboard()),
       );
     } else if (role == null) {
       await authService.logout();

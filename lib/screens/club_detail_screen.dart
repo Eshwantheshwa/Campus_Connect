@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 class ClubDetailScreen extends StatefulWidget {
   final Map<String, dynamic> club;
@@ -10,20 +11,9 @@ class ClubDetailScreen extends StatefulWidget {
 }
 
 class _ClubDetailScreenState extends State<ClubDetailScreen> {
+  final FirebaseFirestore _db = FirebaseFirestore.instance;
   bool _isJoined = false;
 
-  final List<Map<String, dynamic>> _events = [
-    {
-      'title': 'Hackathon 2025',
-      'date': 'May 15',
-      'color': Color(0xFF6C63FF),
-    },
-    {
-      'title': 'Tech Talk: AI',
-      'date': 'May 9',
-      'color': Color(0xFF43E8A0),
-    },
-  ];
 
   final List<Map<String, dynamic>> _members = [
     {'name': 'Arjun Kumar', 'role': 'President',
@@ -183,43 +173,72 @@ class _ClubDetailScreenState extends State<ClubDetailScreen> {
                         fontSize: 16,
                         fontWeight: FontWeight.w600)),
                   const SizedBox(height: 12),
-                  ..._events.map((event) => Container(
-                    margin: const EdgeInsets.only(bottom: 8),
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFF1E1E2A),
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(
-                          color: const Color(0xFF2E2E42)),
-                    ),
-                    child: Row(
-                      children: [
-                        Container(
-                          width: 4, height: 36,
-                          decoration: BoxDecoration(
-                            color: event['color'] as Color,
-                            borderRadius:
-                                BorderRadius.circular(4),
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: Text(
-                            event['title'] as String,
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 13,
-                              fontWeight: FontWeight.w500,
+                  StreamBuilder<QuerySnapshot>(
+                    stream: _db.collection('events').limit(5).snapshots(),
+                    builder: (context, snapshot) {
+                      if (snapshot.connectionState == ConnectionState.waiting) {
+                        return const Center(child: CircularProgressIndicator(color: Color(0xFF6C63FF)));
+                      }
+                      final events = snapshot.data?.docs ?? [];
+                      if (events.isEmpty) {
+                        return const Padding(
+                          padding: EdgeInsets.symmetric(vertical: 10),
+                          child: Text('No upcoming events found.', 
+                              style: TextStyle(color: Color(0xFF9898B8), fontSize: 13)),
+                        );
+                      }
+                      
+                      return Column(
+                        children: events.map((doc) {
+                          final event = doc.data() as Map<String, dynamic>;
+                          Color evColor = const Color(0xFF6C63FF);
+                          try {
+                            if (event['color'] != null) {
+                              evColor = Color(int.parse((event['color'] as String).replaceFirst('#', '0xFF')));
+                            }
+                          } catch (_) {}
+                          
+                          return Container(
+                            margin: const EdgeInsets.only(bottom: 8),
+                            padding: const EdgeInsets.all(12),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFF1E1E2A),
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(
+                                  color: const Color(0xFF2E2E42)),
                             ),
-                          ),
-                        ),
-                        Text(event['date'] as String,
-                          style: const TextStyle(
-                              color: Color(0xFF9898B8),
-                              fontSize: 12)),
-                      ],
-                    ),
-                  )),
+                            child: Row(
+                              children: [
+                                Container(
+                                  width: 4, height: 36,
+                                  decoration: BoxDecoration(
+                                    color: evColor,
+                                    borderRadius:
+                                        BorderRadius.circular(4),
+                                  ),
+                                ),
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: Text(
+                                    event['title'] as String? ?? 'Event',
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                ),
+                                Text(event['date'] as String? ?? '',
+                                  style: const TextStyle(
+                                      color: Color(0xFF9898B8),
+                                      fontSize: 12)),
+                              ],
+                            ),
+                          );
+                        }).toList(),
+                      );
+                    },
+                  ),
                   const SizedBox(height: 24),
 
                   // Members

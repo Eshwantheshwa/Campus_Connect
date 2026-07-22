@@ -28,13 +28,6 @@ class _OnboardingRoleScreenState
           'Create and manage events, track registrations and analytics',
       'color': Color(0xFF43E8A0),
     },
-    {
-      'icon': Icons.admin_panel_settings_rounded,
-      'title': 'Admin',
-      'description':
-          'Manage users, approve events and control system settings',
-      'color': Color(0xFFFF6B6B),
-    },
   ];
 
   @override

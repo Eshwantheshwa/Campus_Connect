@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:provider/provider.dart';
+import '../../services/auth_service.dart';
 import '../events/event_detail_screen.dart';
 import '../event_feedback_screen.dart';
 
@@ -28,8 +30,11 @@ class _MyEventsScreenState extends State<MyEventsScreen>
     super.dispose();
   }
 
-  String get _currentUserId =>
-      Firebase.apps.isNotEmpty ? (FirebaseAuth.instance.currentUser?.uid ?? '') : '';
+  String get _currentUserId {
+    final authUid = Firebase.apps.isNotEmpty ? FirebaseAuth.instance.currentUser?.uid : null;
+    final mockUid = context.read<AuthService>().currentUser?.uid;
+    return authUid ?? mockUid ?? '';
+  }
 
   @override
   Widget build(BuildContext context) {

@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../services/auth_service.dart';
 import '../../services/credential_storage.dart';
+import 'google_profile_screen.dart';
 import 'login_screen.dart';
 import '../home/home_screen.dart';
 import '../organizer/organizer_dashboard.dart';
-import '../admin/admin_dashboard.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -99,10 +99,56 @@ class _RegisterScreenState extends State<RegisterScreen> {
         MaterialPageRoute(
             builder: (_) => const OrganizerDashboard()),
       );
-    } else if (_selectedRole == 'admin') {
+    } else {
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (_) => const AdminDashboard()),
+        MaterialPageRoute(builder: (_) => const HomeScreen()),
+      );
+    }
+  }
+
+  Future<void> _registerWithGoogle() async {
+    setState(() {
+      _isLoading = true;
+      _errorMessage = null;
+    });
+    final authService = context.read<AuthService>();
+    final result = await authService.signInWithGoogle();
+    if (!mounted) return;
+
+    if (result.containsKey('error')) {
+      final msg = result['error'] as String;
+      if (msg != 'Sign-in popup was closed.') {
+        setState(() => _errorMessage = msg);
+      }
+      setState(() => _isLoading = false);
+      return;
+    }
+
+    final isNewUser = result['isNewUser'] as bool;
+    final user = authService.currentUser;
+
+    if (isNewUser) {
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(
+          builder: (_) => GoogleProfileScreen(
+            prefillName: user?.displayName ?? '',
+            prefillEmail: user?.email ?? '',
+          ),
+        ),
+      );
+      return;
+    }
+
+    // Existing Google user — go straight home
+    final userData = await authService.getUserData();
+    if (!mounted) return;
+    final role = userData?['role'] as String?;
+    if (role == 'organizer') {
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (_) => const OrganizerDashboard()),
       );
     } else {
       Navigator.pushReplacement(
@@ -329,8 +375,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               vertical: 14),
                           decoration: BoxDecoration(
                             color: _selectedRole == 'student'
-                                ? const Color(0xFF6C63FF)
-                                    .withValues(alpha: 0.2)
+                                ? const Color(0xFF6C63FF).withOpacity(0.2)
                                 : const Color(0xFF1E1E2A),
                             borderRadius:
                                 BorderRadius.circular(12),
@@ -380,8 +425,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               vertical: 14),
                           decoration: BoxDecoration(
                             color: _selectedRole == 'organizer'
-                                ? const Color(0xFF6C63FF)
-                                    .withValues(alpha: 0.2)
+                                ? const Color(0xFF6C63FF).withOpacity(0.2)
                                 : const Color(0xFF1E1E2A),
                             borderRadius:
                                 BorderRadius.circular(12),
@@ -411,59 +455,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                           'organizer'
                                       ? const Color(0xFF6C63FF)
                                       : const Color(0xFF9898B8),
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    // Admin
-                    Expanded(
-                      child: GestureDetector(
-                        key: const Key('registerRoleAdminButton'),
-                        onTap: () => setState(
-                            () => _selectedRole = 'admin'),
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                              vertical: 14),
-                          decoration: BoxDecoration(
-                            color: _selectedRole == 'admin'
-                                ? const Color(0xFF6C63FF)
-                                    .withValues(alpha: 0.2)
-                                : const Color(0xFF1E1E2A),
-                            borderRadius:
-                                BorderRadius.circular(12),
-                            border: Border.all(
-                              color: _selectedRole == 'admin'
-                                  ? const Color(0xFF6C63FF)
-                                  : const Color(0xFF2E2E42),
-                              width: 1.5,
-                            ),
-                          ),
-                          child: Column(
-                            children: [
-                              Icon(
-                                Icons
-                                    .admin_panel_settings_rounded,
-                                color: _selectedRole == 'admin'
-                                    ? const Color(0xFF6C63FF)
-                                    : const Color(0xFF9898B8),
-                                size: 28,
-                              ),
-                              const SizedBox(height: 6),
-                              Text(
-                                'Admin',
-                                style: TextStyle(
-                                  color:
-                                      _selectedRole == 'admin'
-                                          ? const Color(
-                                              0xFF6C63FF)
-                                          : const Color(
-                                              0xFF9898B8),
                                   fontSize: 13,
                                   fontWeight: FontWeight.w600,
                                 ),
@@ -640,6 +631,66 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     textAlign: TextAlign.center,
                   ),
                 ),
+                const SizedBox(height: 24),
+
+                // ── OR divider ─────────────────────────────────────────
+                Row(
+                  children: [
+                    const Expanded(child: Divider(color: Color(0xFF2E2E42), thickness: 1)),
+                    const Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 12),
+                      child: Text(
+                        'OR',
+                        style: TextStyle(
+                          color: Color(0xFF5A5A78),
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                          letterSpacing: 1,
+                        ),
+                      ),
+                    ),
+                    const Expanded(child: Divider(color: Color(0xFF2E2E42), thickness: 1)),
+                  ],
+                ),
+
+                const SizedBox(height: 16),
+
+                // ── Google Sign-In button ──────────────────────────────
+                SizedBox(
+                  width: double.infinity,
+                  height: 52,
+                  child: OutlinedButton(
+                    key: const Key('registerGoogleButton'),
+                    onPressed: _isLoading ? null : _registerWithGoogle,
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: Colors.white,
+                      side: const BorderSide(color: Color(0xFF2E2E42)),
+                      backgroundColor: const Color(0xFF1E1E2A),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        SizedBox(
+                          width: 22,
+                          height: 22,
+                          child: CustomPaint(painter: _GoogleLogoPainter()),
+                        ),
+                        const SizedBox(width: 10),
+                        const Text(
+                          'Continue with Google',
+                          style: TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w600,
+                            color: Colors.white,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
                 const SizedBox(height: 32),
               ],
             ),
@@ -648,4 +699,37 @@ class _RegisterScreenState extends State<RegisterScreen> {
       ),
     );
   }
+}
+
+/// Draws the Google 'G' logo using its official four-colour arc segments.
+class _GoogleLogoPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final cx = size.width / 2;
+    final cy = size.height / 2;
+    final r = size.width / 2;
+    final paint = Paint()..style = PaintingStyle.stroke..strokeWidth = r * 0.38;
+    final rect = Rect.fromCircle(center: Offset(cx, cy), radius: r * 0.72);
+
+    paint.color = const Color(0xFFEA4335);
+    canvas.drawArc(rect, -0.52, 1.57, false, paint);
+
+    paint.color = const Color(0xFFFBBC05);
+    canvas.drawArc(rect, 1.05, 1.05, false, paint);
+
+    paint.color = const Color(0xFF34A853);
+    canvas.drawArc(rect, 2.10, 1.05, false, paint);
+
+    paint.color = const Color(0xFF4285F4);
+    canvas.drawArc(rect, 3.14, 1.10, false, paint);
+
+    final barPaint = Paint()
+      ..color = const Color(0xFF4285F4)
+      ..strokeWidth = r * 0.38
+      ..strokeCap = StrokeCap.round;
+    canvas.drawLine(Offset(cx, cy), Offset(cx + r * 0.72, cy), barPaint);
+  }
+
+  @override
+  bool shouldRepaint(_GoogleLogoPainter oldDelegate) => false;
 }

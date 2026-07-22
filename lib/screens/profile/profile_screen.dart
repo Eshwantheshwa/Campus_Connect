@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:provider/provider.dart';
 import '../../services/auth_service.dart';
 import '../auth/login_screen.dart';
 import '../notifications_screen.dart';
 import '../organizer/organizer_dashboard.dart';
-import '../admin/admin_dashboard.dart';
 import '../achievements_screen.dart';
 import '../settings_screen.dart';
 import '../edit_profile_screen.dart';
@@ -45,14 +47,26 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFF0F0F13),
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back_ios_rounded, color: Color(0xFF9898B8)),
+          onPressed: () => Navigator.pop(context),
+        ),
+        title: const Text('Profile', style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w600)),
+      ),
       body: SafeArea(
         child: _isLoading
             ? const Center(
                 child: CircularProgressIndicator(
                     color: Color(0xFF6C63FF)))
-            : SingleChildScrollView(
-                padding: const EdgeInsets.all(20),
-                child: Column(
+            : Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 800),
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.all(20),
+                    child: Column(
                   children: [
                     // Profile Hero
                     Container(
@@ -202,74 +216,41 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
                     const SizedBox(height: 16),
 
-                    // Stats
-                    Row(
-                      children: [
-                        _buildStatCard('14', 'Events'),
-                        const SizedBox(width: 10),
-                        _buildStatCard('8', 'Clubs'),
-                        const SizedBox(width: 10),
-                        _buildStatCard('320', 'Points'),
-                      ],
-                    ),
+                    // Stats & XP Progress (Real-time)
+                    StreamBuilder<QuerySnapshot>(
+                      stream: Firebase.apps.isNotEmpty
+                          ? FirebaseFirestore.instance
+                              .collection('registrations')
+                              .where('userId',
+                                  isEqualTo: FirebaseAuth.instance.currentUser?.uid ??
+                                      context.read<AuthService>().currentUser?.uid ??
+                                      '')
+                              .snapshots()
+                          : const Stream<QuerySnapshot<Map<String, dynamic>>>.empty(),
+                      builder: (context, regSnapshot) {
+                        final eventsCount = regSnapshot.data?.docs.length ?? 0;
+                        final points = (_userData?['points'] as int?) ?? (eventsCount * 50);
+                        final clubsCount = (_userData?['clubsCount'] as int?) ?? (eventsCount > 0 ? 2 : 0);
 
-                    const SizedBox(height: 16),
+                        final level = (points / 200).floor() + 1;
+                        final xpInLevel = points % 200;
+                        final progress = (xpInLevel / 200.0).clamp(0.0, 1.0);
 
-                    // XP Progress
-                    Container(
-                      padding: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFF1E1E2A),
-                        borderRadius: BorderRadius.circular(16),
-                        border: Border.all(
-                            color: const Color(0xFF2E2E42)),
-                      ),
-                      child: Column(
-                        crossAxisAlignment:
-                            CrossAxisAlignment.start,
-                        children: [
-                          const Row(
-                            mainAxisAlignment:
-                                MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                'Level 4 — Campus Explorer',
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                              Text('320 XP',
-                                  style: TextStyle(
-                                    color: Color(0xFF6C63FF),
-                                    fontSize: 13,
-                                    fontWeight: FontWeight.w600,
-                                  )),
-                            ],
-                          ),
-                          const SizedBox(height: 10),
-                          ClipRRect(
-                            borderRadius:
-                                BorderRadius.circular(10),
-                            child: LinearProgressIndicator(
-                              value: 0.4,
-                              backgroundColor:
-                                  const Color(0xFF2A2A38),
-                              valueColor:
-                                  const AlwaysStoppedAnimation<Color>(
-                                      Color(0xFF6C63FF)),
-                              minHeight: 8,
+                        return Column(
+                          children: [
+                            Row(
+                              children: [
+                                _buildStatCard('$eventsCount', 'Events'),
+                                const SizedBox(width: 10),
+                                _buildStatCard('$clubsCount', 'Clubs'),
+                                const SizedBox(width: 10),
+                                _buildStatCard('$points', 'Points'),
+                              ],
                             ),
-                          ),
-                          const SizedBox(height: 6),
-                          const Text(
-                              '320 / 800 XP to Level 5',
-                              style: TextStyle(
-                                  color: Color(0xFF5A5A78),
-                                  fontSize: 11)),
-                        ],
-                      ),
+
+                          ],
+                        );
+                      },
                     ),
 
                     const SizedBox(height: 16),
@@ -348,18 +329,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                   builder: (_) =>
                                       const OrganizerDashboard())),
                         },
-                      if ((_userData?['role'] as String?) == 'admin')
-                        {
-                          'icon': Icons.admin_panel_settings_rounded,
-                          'label': 'Admin Console',
-                          'value': '',
-                          'color': const Color(0xFFFF6B6B),
-                          'onTap': () => Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                  builder: (_) =>
-                                      const AdminDashboard())),
-                        },
+
                     ]),
 
                     const SizedBox(height: 12),
@@ -397,15 +367,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       child: OutlinedButton.icon(
                         key: const Key('profileLogoutButton'),
                         onPressed: () async {
-                          final navigator = Navigator.of(context);
                           await context
                               .read<AuthService>()
                               .logout();
                           if (!mounted) return;
-                          navigator.pushReplacement(
+                          Navigator.of(context, rootNavigator: true)
+                              .pushAndRemoveUntil(
                             MaterialPageRoute(
                                 builder: (_) =>
                                     const LoginScreen()),
+                            (_) => false,
                           );
                         },
                         icon: const Icon(Icons.logout_rounded,
@@ -428,6 +399,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                     const SizedBox(height: 20),
                   ],
+                ),
+              ),
                 ),
               ),
       ),

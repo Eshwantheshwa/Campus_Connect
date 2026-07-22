@@ -25,7 +25,7 @@ class _HelpSupportScreenState extends State<HelpSupportScreen> {
     {
       'question': 'How do I become an event organizer?',
       'answer':
-          'Contact your campus admin to get organizer privileges assigned to your account.',
+          'You can register directly as an organizer when creating your account.',
       'isOpen': false,
     },
     {

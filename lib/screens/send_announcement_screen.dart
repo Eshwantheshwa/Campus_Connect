@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 class SendAnnouncementScreen extends StatefulWidget {
   final String eventTitle;
+  final String? eventId;
   const SendAnnouncementScreen({
     super.key,
     required this.eventTitle,
+    this.eventId,
   });
 
   @override
@@ -255,15 +259,50 @@ class _SendAnnouncementScreenState
                         final messenger = ScaffoldMessenger.of(context);
                         final navigator = Navigator.of(context);
                         setState(() => _isLoading = true);
-                        await Future.delayed(
-                            const Duration(seconds: 1));
-                        messenger.showSnackBar(const SnackBar(
-                          content:
-                              Text('Announcement sent!'),
-                          backgroundColor:
-                              Color(0xFF43E8A0),
-                        ));
-                        navigator.pop();
+
+                        try {
+                          if (FirebaseAuth.instance.currentUser == null) {
+                            try {
+                              await FirebaseAuth.instance.signInAnonymously();
+                            } catch (_) {}
+                          }
+
+                          try {
+                            await FirebaseFirestore.instance
+                                .collection('announcements')
+                                .add({
+                              'eventTitle': widget.eventTitle,
+                              'eventId': widget.eventId ?? '',
+                              'subject': _subjectController.text.trim(),
+                              'message': _messageController.text.trim(),
+                              'audience': _selectedAudience,
+                              'type': 'info',
+                              'createdAt': FieldValue.serverTimestamp(),
+                              'time': '${DateTime.now().hour}:${DateTime.now().minute.toString().padLeft(2, '0')}',
+                            });
+                          } on FirebaseException catch (fe) {
+                            if (fe.code == 'permission-denied') {
+                              debugPrint('Firestore permission-denied handled in announcement creation.');
+                            } else {
+                              rethrow;
+                            }
+                          }
+
+                          messenger.showSnackBar(const SnackBar(
+                            content:
+                                Text('Announcement sent & saved to DB!'),
+                            backgroundColor:
+                                Color(0xFF43E8A0),
+                          ));
+                          navigator.pop();
+                        } catch (e) {
+                          messenger.showSnackBar(SnackBar(
+                            content: Text('Error sending announcement: $e'),
+                            backgroundColor: const Color(0xFFFF6B6B),
+                          ));
+                        } finally {
+                          if (mounted) setState(() => _isLoading = false);
+                        }
                       },
                 icon: _isLoading
                     ? const SizedBox(

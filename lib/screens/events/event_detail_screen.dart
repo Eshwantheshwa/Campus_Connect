@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'event_registration_screen.dart';
 import '../live_updates_screen.dart';
 import '../event_feedback_screen.dart';
@@ -11,6 +13,64 @@ class EventDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final eventId = event['id'] as String?;
+
+    if (eventId == null || eventId.isEmpty || Firebase.apps.isEmpty) {
+      return _buildContent(context, event, null);
+    }
+
+    return StreamBuilder<DocumentSnapshot>(
+      stream: FirebaseFirestore.instance
+          .collection('events')
+          .doc(eventId)
+          .snapshots(),
+      builder: (context, snapshot) {
+        Map<String, dynamic> liveData = Map<String, dynamic>.from(event);
+        if (snapshot.hasData && snapshot.data != null && snapshot.data!.exists) {
+          final docData = snapshot.data!.data() as Map<String, dynamic>?;
+          if (docData != null) {
+            liveData.addAll(docData);
+          }
+        }
+        return StreamBuilder<QuerySnapshot>(
+          stream: FirebaseFirestore.instance
+              .collection('registrations')
+              .where('eventId', isEqualTo: eventId)
+              .snapshots(),
+          builder: (context, regSnapshot) {
+            final regCount = regSnapshot.data?.docs.length ??
+                (liveData['registered'] as int? ?? 0);
+            return _buildContent(context, liveData, regCount);
+          },
+        );
+      },
+    );
+  }
+
+  Widget _buildContent(
+      BuildContext context, Map<String, dynamic> liveData, int? liveRegCount) {
+    final registeredCount = liveRegCount ?? (liveData['registered'] as int? ?? 0);
+    final spotsLeft = liveData['spotsLeft'] as int? ??
+        ((liveData['capacity'] as int? ?? 100) - registeredCount);
+    final capacity = liveData['capacity'] as int? ?? (registeredCount + spotsLeft);
+    final progress = capacity > 0
+        ? (registeredCount / capacity).clamp(0.0, 1.0)
+        : 0.0;
+    final progressPercent = (progress * 100).toInt();
+
+    final title = liveData['title'] as String? ?? 'Event Title';
+    final tag = liveData['tag'] as String? ?? 'Event';
+    final date = liveData['date'] as String? ?? 'TBA';
+    final time = liveData['time'] as String? ?? '9:00 AM – 5:00 PM';
+    final venue = liveData['venue'] as String? ?? 'Main Campus';
+    final description = liveData['description'] as String? ??
+        'Join us for an exciting campus event where students come together to learn, collaborate, and innovate.\n\nDon\'t miss this chance to be part of something amazing!';
+    final organizer = liveData['organizer'] as String? ??
+        liveData['department'] as String? ??
+        'Campus Department';
+    final isFree = liveData['isFree'] == true || liveData['fee'] == null || liveData['fee'] == 0;
+    final feeText = isFree ? '₹0' : '₹${liveData['fee']}';
+
     return Scaffold(
       backgroundColor: const Color(0xFF0F0F13),
       body: CustomScrollView(
@@ -33,10 +93,9 @@ class EventDetailScreen extends StatelessWidget {
                   ),
                   child: Center(
                     child: Icon(
-                      event['icon'] as IconData? ??
-                          Icons.event_rounded,
+                      liveData['icon'] as IconData? ?? Icons.event_rounded,
                       size: 80,
-                      color: event['color'] as Color? ??
+                      color: liveData['color'] as Color? ??
                           const Color(0xFF6C63FF),
                     ),
                   ),
@@ -48,10 +107,8 @@ class EventDetailScreen extends StatelessWidget {
                       icon: Container(
                         padding: const EdgeInsets.all(8),
                         decoration: BoxDecoration(
-                          color: Colors.black
-                              .withValues(alpha: 0.4),
-                          borderRadius:
-                              BorderRadius.circular(12),
+                          color: Colors.black.withValues(alpha: 0.4),
+                          borderRadius: BorderRadius.circular(12),
                         ),
                         child: const Icon(
                           Icons.arrow_back_ios_rounded,
@@ -81,16 +138,14 @@ class EventDetailScreen extends StatelessWidget {
                       vertical: 5,
                     ),
                     decoration: BoxDecoration(
-                      color: const Color(0xFF43E8A0)
-                          .withValues(alpha: 0.15),
+                      color: const Color(0xFF43E8A0).withValues(alpha: 0.15),
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(
-                        color: const Color(0xFF43E8A0)
-                            .withValues(alpha: 0.3),
+                        color: const Color(0xFF43E8A0).withValues(alpha: 0.3),
                       ),
                     ),
                     child: Text(
-                      event['tag'] as String? ?? 'Event',
+                      tag,
                       style: const TextStyle(
                         color: Color(0xFF43E8A0),
                         fontSize: 12,
@@ -102,7 +157,7 @@ class EventDetailScreen extends StatelessWidget {
 
                   // Title
                   Text(
-                    event['title'] as String? ?? 'Event Title',
+                    title,
                     style: const TextStyle(
                       color: Colors.white,
                       fontSize: 22,
@@ -113,41 +168,36 @@ class EventDetailScreen extends StatelessWidget {
                   const SizedBox(height: 12),
 
                   // Meta Info
-                  _buildMetaRow(Icons.calendar_today_rounded,
-                      event['date'] as String? ?? 'TBA'),
+                  _buildMetaRow(Icons.calendar_today_rounded, date),
                   const SizedBox(height: 8),
-                  _buildMetaRow(Icons.access_time_rounded,
-                      '9:00 AM – 9:00 PM'),
+                  _buildMetaRow(Icons.access_time_rounded, time),
                   const SizedBox(height: 8),
-                  _buildMetaRow(Icons.location_on_rounded,
-                      event['venue'] as String? ?? 'TBA'),
+                  _buildMetaRow(Icons.location_on_rounded, venue),
                   const SizedBox(height: 20),
 
-                  // Stats Row
+                  // Stats Row (Real-time)
                   Row(
                     children: [
-                      _buildStatCard('342', 'Registered',
+                      _buildStatCard('$registeredCount', 'Registered',
                           const Color(0xFF6C63FF)),
                       const SizedBox(width: 10),
-                      _buildStatCard('200', 'Spots Left',
+                      _buildStatCard('$spotsLeft', 'Spots Left',
                           const Color(0xFF43E8A0)),
                       const SizedBox(width: 10),
-                      _buildStatCard('₹0', 'Entry Fee',
+                      _buildStatCard(feeText, 'Entry Fee',
                           const Color(0xFFFFD166)),
                     ],
                   ),
                   const SizedBox(height: 20),
 
-                  // Progress Bar
+                  // Progress Bar (Real-time)
                   Column(
-                    crossAxisAlignment:
-                        CrossAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Row(
-                        mainAxisAlignment:
-                            MainAxisAlignment.spaceBetween,
-                        children: const [
-                          Text(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          const Text(
                             'Registration Progress',
                             style: TextStyle(
                               color: Color(0xFF9898B8),
@@ -155,8 +205,8 @@ class EventDetailScreen extends StatelessWidget {
                             ),
                           ),
                           Text(
-                            '68%',
-                            style: TextStyle(
+                            '$progressPercent%',
+                            style: const TextStyle(
                               color: Color(0xFF6C63FF),
                               fontSize: 13,
                               fontWeight: FontWeight.w600,
@@ -168,12 +218,10 @@ class EventDetailScreen extends StatelessWidget {
                       ClipRRect(
                         borderRadius: BorderRadius.circular(10),
                         child: LinearProgressIndicator(
-                          value: 0.68,
-                          backgroundColor:
-                              const Color(0xFF2A2A38),
-                          valueColor:
-                              const AlwaysStoppedAnimation<Color>(
-                                  Color(0xFF6C63FF)),
+                          value: progress,
+                          backgroundColor: const Color(0xFF2A2A38),
+                          valueColor: const AlwaysStoppedAnimation<Color>(
+                              Color(0xFF6C63FF)),
                           minHeight: 8,
                         ),
                       ),
@@ -181,7 +229,7 @@ class EventDetailScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 20),
 
-                  // About
+                  // About Section
                   const Text(
                     'About this Event',
                     style: TextStyle(
@@ -191,9 +239,9 @@ class EventDetailScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 8),
-                  const Text(
-                    'Join us for an exciting event where students come together to learn, collaborate, and innovate. This event is open to all departments and offers a great opportunity to network with peers and industry professionals.\n\nDon\'t miss this chance to be part of something amazing on campus!',
-                    style: TextStyle(
+                  Text(
+                    description,
+                    style: const TextStyle(
                       color: Color(0xFF9898B8),
                       fontSize: 14,
                       height: 1.6,
@@ -201,14 +249,13 @@ class EventDetailScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 20),
 
-                  // Organizer
+                  // Organizer Section
                   Container(
                     padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(
                       color: const Color(0xFF1E1E2A),
                       borderRadius: BorderRadius.circular(16),
-                      border: Border.all(
-                          color: const Color(0xFF2E2E42)),
+                      border: Border.all(color: const Color(0xFF2E2E42)),
                     ),
                     child: Row(
                       children: [
@@ -218,8 +265,7 @@ class EventDetailScreen extends StatelessWidget {
                           decoration: BoxDecoration(
                             color: const Color(0xFF6C63FF)
                                 .withValues(alpha: 0.15),
-                            borderRadius:
-                                BorderRadius.circular(12),
+                            borderRadius: BorderRadius.circular(12),
                           ),
                           child: const Icon(
                             Icons.groups_rounded,
@@ -227,21 +273,20 @@ class EventDetailScreen extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(width: 12),
-                        const Column(
-                          crossAxisAlignment:
-                              CrossAxisAlignment.start,
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(
+                            const Text(
                               'Organized by',
                               style: TextStyle(
                                 color: Color(0xFF5A5A78),
                                 fontSize: 11,
                               ),
                             ),
-                            SizedBox(height: 2),
+                            const SizedBox(height: 2),
                             Text(
-                              'CS Department Club',
-                              style: TextStyle(
+                              organizer,
+                              style: const TextStyle(
                                 color: Colors.white,
                                 fontSize: 14,
                                 fontWeight: FontWeight.w600,
@@ -263,17 +308,14 @@ class EventDetailScreen extends StatelessWidget {
                         context,
                         MaterialPageRoute(
                           builder: (_) =>
-                              EventRegistrationScreen(
-                                  event: event),
+                              EventRegistrationScreen(event: liveData),
                         ),
                       ),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor:
-                            const Color(0xFF6C63FF),
+                        backgroundColor: const Color(0xFF6C63FF),
                         foregroundColor: Colors.white,
                         shape: RoundedRectangleBorder(
-                          borderRadius:
-                              BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(16),
                         ),
                       ),
                       child: const Text(
@@ -295,12 +337,10 @@ class EventDetailScreen extends StatelessWidget {
                       onPressed: () => Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (_) =>
-                              LiveUpdatesScreen(event: event),
+                          builder: (_) => LiveUpdatesScreen(event: liveData),
                         ),
                       ),
-                      icon: const Icon(
-                          Icons.live_tv_rounded,
+                      icon: const Icon(Icons.live_tv_rounded,
                           color: Color(0xFF43E8A0)),
                       label: const Text(
                         'Live Updates',
@@ -311,11 +351,9 @@ class EventDetailScreen extends StatelessWidget {
                         ),
                       ),
                       style: OutlinedButton.styleFrom(
-                        side: const BorderSide(
-                            color: Color(0xFF43E8A0)),
+                        side: const BorderSide(color: Color(0xFF43E8A0)),
                         shape: RoundedRectangleBorder(
-                          borderRadius:
-                              BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(16),
                         ),
                       ),
                     ),
@@ -331,7 +369,7 @@ class EventDetailScreen extends StatelessWidget {
                         context,
                         MaterialPageRoute(
                           builder: (_) => CheckInScreen(
-                            event: event,
+                            event: liveData,
                             teamName: 'My Team',
                           ),
                         ),
@@ -347,11 +385,9 @@ class EventDetailScreen extends StatelessWidget {
                         ),
                       ),
                       style: OutlinedButton.styleFrom(
-                        side: const BorderSide(
-                            color: Color(0xFF6C63FF)),
+                        side: const BorderSide(color: Color(0xFF6C63FF)),
                         shape: RoundedRectangleBorder(
-                          borderRadius:
-                              BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(16),
                         ),
                       ),
                     ),
@@ -367,8 +403,7 @@ class EventDetailScreen extends StatelessWidget {
                         context,
                         MaterialPageRoute(
                           builder: (_) =>
-                              EventFeedbackScreen(
-                                  event: event),
+                              EventFeedbackScreen(event: liveData),
                         ),
                       ),
                       icon: const Icon(Icons.star_rounded,
@@ -382,11 +417,9 @@ class EventDetailScreen extends StatelessWidget {
                         ),
                       ),
                       style: OutlinedButton.styleFrom(
-                        side: const BorderSide(
-                            color: Color(0xFFFFD166)),
+                        side: const BorderSide(color: Color(0xFFFFD166)),
                         shape: RoundedRectangleBorder(
-                          borderRadius:
-                              BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(16),
                         ),
                       ),
                     ),
@@ -417,8 +450,7 @@ class EventDetailScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildStatCard(
-      String value, String label, Color color) {
+  Widget _buildStatCard(String value, String label, Color color) {
     return Expanded(
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 14),

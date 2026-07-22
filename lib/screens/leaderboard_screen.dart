@@ -1,59 +1,23 @@
 import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
-class LeaderboardScreen extends StatelessWidget {
+class LeaderboardScreen extends StatefulWidget {
   const LeaderboardScreen({super.key});
 
-  final List<Map<String, dynamic>> _users = const [
-    {
-      'name': 'Arjun Kumar',
-      'dept': 'Computer Science',
-      'points': 1240,
-      'rank': 1,
-      'color': Color(0xFF6C63FF),
-    },
-    {
-      'name': 'Priya Raj',
-      'dept': 'Electronics',
-      'points': 1180,
-      'rank': 2,
-      'color': Color(0xFFFF6B6B),
-    },
-    {
-      'name': 'Sanjay Kumar',
-      'dept': 'Information Tech',
-      'points': 1050,
-      'rank': 3,
-      'color': Color(0xFF43E8A0),
-    },
-    {
-      'name': 'Meena S',
-      'dept': 'Mechanical',
-      'points': 980,
-      'rank': 4,
-      'color': Color(0xFFFFD166),
-    },
-    {
-      'name': 'Rahul P',
-      'dept': 'Computer Science',
-      'points': 920,
-      'rank': 5,
-      'color': Color(0xFF6C63FF),
-    },
-    {
-      'name': 'Divya M',
-      'dept': 'Civil Engineering',
-      'points': 870,
-      'rank': 6,
-      'color': Color(0xFFFF6B6B),
-    },
-    {
-      'name': 'Karthik R',
-      'dept': 'Electronics',
-      'points': 820,
-      'rank': 7,
-      'color': Color(0xFF43E8A0),
-    },
-  ];
+  @override
+  State<LeaderboardScreen> createState() => _LeaderboardScreenState();
+}
+
+class _LeaderboardScreenState extends State<LeaderboardScreen> {
+  final FirebaseFirestore _db = FirebaseFirestore.instance;
+
+  Color _getColorForRank(int rank) {
+    if (rank == 1) return const Color(0xFFFFD166);
+    if (rank == 2) return const Color(0xFFB0B0C8);
+    if (rank == 3) return const Color(0xFFCD7C4A);
+    if (rank % 2 == 0) return const Color(0xFF6C63FF);
+    return const Color(0xFFFF6B6B);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -71,133 +35,155 @@ class LeaderboardScreen extends StatelessWidget {
           style: TextStyle(color: Colors.white,
               fontSize: 18, fontWeight: FontWeight.w600)),
       ),
-      body: Column(
-        children: [
-          // Top 3 Podium
-          Padding(
-            padding: const EdgeInsets.all(20),
-            child: Container(
-              padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [Color(0xFF2D2A5E), Color(0xFF1A3A5C)],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: const Color(0xFF2E2E42)),
-              ),
-              child: Row(
-                mainAxisAlignment:
-                    MainAxisAlignment.spaceEvenly,
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  // 2nd place
-                  _buildPodiumItem(_users[1], 2, 80),
-                  // 1st place
-                  _buildPodiumItem(_users[0], 1, 100),
-                  // 3rd place
-                  _buildPodiumItem(_users[2], 3, 60),
-                ],
-              ),
-            ),
-          ),
+      body: StreamBuilder<QuerySnapshot>(
+        stream: _db.collection('users')
+                   .where('role', isNotEqualTo: 'organizer')
+                   .orderBy('points', descending: true)
+                   .limit(20)
+                   .snapshots(),
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return const Center(child: CircularProgressIndicator(color: Color(0xFF6C63FF)));
+          }
+          if (snapshot.hasError) {
+            return const Center(child: Text('Error loading leaderboard', style: TextStyle(color: Color(0xFFFF6B6B))));
+          }
+          
+          final docs = snapshot.data?.docs ?? [];
+          if (docs.isEmpty) {
+            return const Center(
+              child: Text('No users found in database.', 
+                  style: TextStyle(color: Color(0xFF9898B8), fontSize: 14)),
+            );
+          }
 
-          // Rest of leaderboard
-          Expanded(
-            child: ListView.builder(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              itemCount: _users.length - 3,
-              itemBuilder: (context, index) {
-                final user = _users[index + 3];
-                return Container(
-                  margin: const EdgeInsets.only(bottom: 10),
-                  padding: const EdgeInsets.all(14),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF1E1E2A),
-                    borderRadius: BorderRadius.circular(14),
-                    border: Border.all(
-                        color: const Color(0xFF2E2E42)),
-                  ),
-                  child: Row(
-                    children: [
-                      SizedBox(
-                        width: 28,
-                        child: Text(
-                          '#${user['rank']}',
-                          style: const TextStyle(
-                            color: Color(0xFF5A5A78),
-                            fontSize: 13,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
+          final usersList = docs.map((doc) => doc.data() as Map<String, dynamic>).toList();
+
+          return Column(
+            children: [
+              // Top 3 Podium
+              if (usersList.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: Container(
+                    padding: const EdgeInsets.all(20),
+                    decoration: BoxDecoration(
+                      gradient: const LinearGradient(
+                        colors: [Color(0xFF2D2A5E), Color(0xFF1A3A5C)],
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
                       ),
-                      Container(
-                        width: 40, height: 40,
-                        decoration: BoxDecoration(
-                          color: (user['color'] as Color)
-                              .withValues(alpha: 0.2),
-                          borderRadius:
-                              BorderRadius.circular(12),
-                        ),
-                        child: Center(
-                          child: Text(
-                            (user['name'] as String)
-                                .substring(0, 2)
-                                .toUpperCase(),
-                            style: TextStyle(
-                              color: user['color'] as Color,
-                              fontSize: 13,
-                              fontWeight: FontWeight.w700,
+                      borderRadius: BorderRadius.circular(20),
+                      border: Border.all(color: const Color(0xFF2E2E42)),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        // 2nd place
+                        if (usersList.length > 1) _buildPodiumItem(usersList[1], 2, 80),
+                        if (usersList.length == 1) const SizedBox(width: 52), // placeholder
+                        // 1st place
+                        _buildPodiumItem(usersList[0], 1, 100),
+                        // 3rd place
+                        if (usersList.length > 2) _buildPodiumItem(usersList[2], 3, 60),
+                        if (usersList.length <= 2) const SizedBox(width: 52), // placeholder
+                      ],
+                    ),
+                  ),
+                ),
+
+              // Rest of leaderboard
+              Expanded(
+                child: ListView.builder(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  itemCount: usersList.length > 3 ? usersList.length - 3 : 0,
+                  itemBuilder: (context, index) {
+                    final user = usersList[index + 3];
+                    final rank = index + 4;
+                    final userColor = _getColorForRank(rank);
+
+                    return Container(
+                      margin: const EdgeInsets.only(bottom: 10),
+                      padding: const EdgeInsets.all(14),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF1E1E2A),
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(color: const Color(0xFF2E2E42)),
+                      ),
+                      child: Row(
+                        children: [
+                          SizedBox(
+                            width: 28,
+                            child: Text(
+                              '#$rank',
+                              style: const TextStyle(
+                                color: Color(0xFF5A5A78),
+                                fontSize: 13,
+                                fontWeight: FontWeight.w700,
+                              ),
                             ),
                           ),
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment:
-                              CrossAxisAlignment.start,
-                          children: [
-                            Text(user['name'] as String,
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 13,
-                                fontWeight: FontWeight.w600,
-                              )),
-                            Text(user['dept'] as String,
-                              style: const TextStyle(
-                                color: Color(0xFF9898B8),
-                                fontSize: 11,
-                              )),
-                          ],
-                        ),
-                      ),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 10, vertical: 5),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFF6C63FF)
-                              .withValues(alpha: 0.15),
-                          borderRadius:
-                              BorderRadius.circular(20),
-                        ),
-                        child: Text(
-                          '${user['points']} pts',
-                          style: const TextStyle(
-                            color: Color(0xFF6C63FF),
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
+                          Container(
+                            width: 40, height: 40,
+                            decoration: BoxDecoration(
+                              color: userColor.withValues(alpha: 0.2),
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: Center(
+                              child: Text(
+                                (user['name'] as String? ?? '?').substring(0, 1).toUpperCase(),
+                                style: TextStyle(
+                                  color: userColor,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ),
                           ),
-                        ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(user['name'] ?? 'Unknown',
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w600,
+                                  )),
+                                Text(user['department'] ?? 'Department',
+                                  style: const TextStyle(
+                                    color: Color(0xFF9898B8),
+                                    fontSize: 11,
+                                  )),
+                              ],
+                            ),
+                          ),
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFF6C63FF).withValues(alpha: 0.15),
+                              borderRadius: BorderRadius.circular(20),
+                            ),
+                            child: Text(
+                              '${user['points'] ?? 0} pts',
+                              style: const TextStyle(
+                                color: Color(0xFF6C63FF),
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
-                    ],
-                  ),
-                );
-              },
-            ),
-          ),
-        ],
+                    );
+                  },
+                ),
+              ),
+            ],
+          );
+        },
       ),
     );
   }
@@ -209,12 +195,15 @@ class LeaderboardScreen extends StatelessWidget {
       2: const Color(0xFFB0B0C8),
       3: const Color(0xFFCD7C4A),
     };
+    final userColor = _getColorForRank(rank);
+    final userName = user['name'] as String? ?? 'User';
+
     return Column(
       children: [
         Container(
           width: 52, height: 52,
           decoration: BoxDecoration(
-            color: (user['color'] as Color).withValues(alpha: 0.2),
+            color: userColor.withValues(alpha: 0.2),
             shape: BoxShape.circle,
             border: Border.all(
               color: colors[rank]!,
@@ -223,10 +212,10 @@ class LeaderboardScreen extends StatelessWidget {
           ),
           child: Center(
             child: Text(
-              (user['name'] as String).substring(0, 2).toUpperCase(),
+              userName.substring(0, 1).toUpperCase(),
               style: TextStyle(
-                color: user['color'] as Color,
-                fontSize: 16,
+                color: userColor,
+                fontSize: 18,
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -234,7 +223,7 @@ class LeaderboardScreen extends StatelessWidget {
         ),
         const SizedBox(height: 6),
         Text(
-          (user['name'] as String).split(' ')[0],
+          userName.split(' ')[0],
           style: const TextStyle(
               color: Colors.white,
               fontSize: 11,
