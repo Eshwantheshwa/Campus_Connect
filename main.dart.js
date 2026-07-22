@@ -31131,7 +31131,7 @@ $S:2}
 A.aJI.prototype={
 $1(a){var s=A.e0().b
 s=s==null?null:s.canvasKitBaseUrl
-return(s==null?"https://www.gstatic.com/flutter-canvaskit/77e2e94772b6eb43759e34ed1ad7da4674e19cab/":s)+a},
+return(s==null?"https://www.gstatic.com/flutter-canvaskit/69c8c61792f04cc809dfef0c910414fb9afc06cd/":s)+a},
 $S:105}
 A.OD.prototype={
 a0R(){var s=this.aka(),r=$.bL.bO().ImageFilter.MakeColorFilter(s,null)
