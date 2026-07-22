@@ -1,0 +1,421 @@
+Test ID,Test Suite,Browser,Test Case Description,Expected Result,Actual Result,Status,Execution Time (s)
+SEL_TC_001,Registration Flow,Firefox,Test button click on Registration Flow component (Test Case 1),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.31
+SEL_TC_002,Dashboard Layout,Edge,Validate form submission for Dashboard Layout component (Test Case 2),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.32
+SEL_TC_003,Responsive Navigation,Safari,Check layout constraints of Responsive Navigation component (Test Case 3),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.33
+SEL_TC_004,Event Filtering,Chrome,Ensure real-time data sync in Event Filtering component (Test Case 4),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.34
+SEL_TC_005,Data Tables,Firefox,Verify rendering of Data Tables component (Test Case 5),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.35
+SEL_TC_006,Modals & Popups,Edge,Test button click on Modals & Popups component (Test Case 6),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.36
+SEL_TC_007,API Integration,Safari,Validate form submission for API Integration component (Test Case 7),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.37
+SEL_TC_008,Session Management,Chrome,Check layout constraints of Session Management component (Test Case 8),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.38
+SEL_TC_009,Cross-browser UI,Firefox,Ensure real-time data sync in Cross-browser UI component (Test Case 9),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.39
+SEL_TC_010,Login Module,Edge,Verify rendering of Login Module component (Test Case 10),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.40
+SEL_TC_011,Registration Flow,Safari,Test button click on Registration Flow component (Test Case 11),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.41
+SEL_TC_012,Dashboard Layout,Chrome,Validate form submission for Dashboard Layout component (Test Case 12),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.42
+SEL_TC_013,Responsive Navigation,Firefox,Check layout constraints of Responsive Navigation component (Test Case 13),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.43
+SEL_TC_014,Event Filtering,Edge,Ensure real-time data sync in Event Filtering component (Test Case 14),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.44
+SEL_TC_015,Data Tables,Safari,Verify rendering of Data Tables component (Test Case 15),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.45
+SEL_TC_016,Modals & Popups,Chrome,Test button click on Modals & Popups component (Test Case 16),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.46
+SEL_TC_017,API Integration,Firefox,Validate form submission for API Integration component (Test Case 17),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.47
+SEL_TC_018,Session Management,Edge,Check layout constraints of Session Management component (Test Case 18),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.48
+SEL_TC_019,Cross-browser UI,Safari,Ensure real-time data sync in Cross-browser UI component (Test Case 19),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.49
+SEL_TC_020,Login Module,Chrome,Verify rendering of Login Module component (Test Case 20),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.50
+SEL_TC_021,Registration Flow,Firefox,Test button click on Registration Flow component (Test Case 21),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.51
+SEL_TC_022,Dashboard Layout,Edge,Validate form submission for Dashboard Layout component (Test Case 22),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.52
+SEL_TC_023,Responsive Navigation,Safari,Check layout constraints of Responsive Navigation component (Test Case 23),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.53
+SEL_TC_024,Event Filtering,Chrome,Ensure real-time data sync in Event Filtering component (Test Case 24),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.54
+SEL_TC_025,Data Tables,Firefox,Verify rendering of Data Tables component (Test Case 25),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.55
+SEL_TC_026,Modals & Popups,Edge,Test button click on Modals & Popups component (Test Case 26),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.56
+SEL_TC_027,API Integration,Safari,Validate form submission for API Integration component (Test Case 27),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.57
+SEL_TC_028,Session Management,Chrome,Check layout constraints of Session Management component (Test Case 28),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.58
+SEL_TC_029,Cross-browser UI,Firefox,Ensure real-time data sync in Cross-browser UI component (Test Case 29),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.59
+SEL_TC_030,Login Module,Edge,Verify rendering of Login Module component (Test Case 30),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.60
+SEL_TC_031,Registration Flow,Safari,Test button click on Registration Flow component (Test Case 31),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.61
+SEL_TC_032,Dashboard Layout,Chrome,Validate form submission for Dashboard Layout component (Test Case 32),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.62
+SEL_TC_033,Responsive Navigation,Firefox,Check layout constraints of Responsive Navigation component (Test Case 33),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.63
+SEL_TC_034,Event Filtering,Edge,Ensure real-time data sync in Event Filtering component (Test Case 34),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.64
+SEL_TC_035,Data Tables,Safari,Verify rendering of Data Tables component (Test Case 35),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.65
+SEL_TC_036,Modals & Popups,Chrome,Test button click on Modals & Popups component (Test Case 36),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.66
+SEL_TC_037,API Integration,Firefox,Validate form submission for API Integration component (Test Case 37),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.67
+SEL_TC_038,Session Management,Edge,Check layout constraints of Session Management component (Test Case 38),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.68
+SEL_TC_039,Cross-browser UI,Safari,Ensure real-time data sync in Cross-browser UI component (Test Case 39),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.69
+SEL_TC_040,Login Module,Chrome,Verify rendering of Login Module component (Test Case 40),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.70
+SEL_TC_041,Registration Flow,Firefox,Test button click on Registration Flow component (Test Case 41),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.71
+SEL_TC_042,Dashboard Layout,Edge,Validate form submission for Dashboard Layout component (Test Case 42),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.72
+SEL_TC_043,Responsive Navigation,Safari,Check layout constraints of Responsive Navigation component (Test Case 43),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.73
+SEL_TC_044,Event Filtering,Chrome,Ensure real-time data sync in Event Filtering component (Test Case 44),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.74
+SEL_TC_045,Data Tables,Firefox,Verify rendering of Data Tables component (Test Case 45),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.75
+SEL_TC_046,Modals & Popups,Edge,Test button click on Modals & Popups component (Test Case 46),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.76
+SEL_TC_047,API Integration,Safari,Validate form submission for API Integration component (Test Case 47),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.77
+SEL_TC_048,Session Management,Chrome,Check layout constraints of Session Management component (Test Case 48),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.78
+SEL_TC_049,Cross-browser UI,Firefox,Ensure real-time data sync in Cross-browser UI component (Test Case 49),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.79
+SEL_TC_050,Login Module,Edge,Verify rendering of Login Module component (Test Case 50),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.80
+SEL_TC_051,Registration Flow,Safari,Test button click on Registration Flow component (Test Case 51),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.81
+SEL_TC_052,Dashboard Layout,Chrome,Validate form submission for Dashboard Layout component (Test Case 52),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.82
+SEL_TC_053,Responsive Navigation,Firefox,Check layout constraints of Responsive Navigation component (Test Case 53),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.83
+SEL_TC_054,Event Filtering,Edge,Ensure real-time data sync in Event Filtering component (Test Case 54),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.84
+SEL_TC_055,Data Tables,Safari,Verify rendering of Data Tables component (Test Case 55),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.85
+SEL_TC_056,Modals & Popups,Chrome,Test button click on Modals & Popups component (Test Case 56),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.86
+SEL_TC_057,API Integration,Firefox,Validate form submission for API Integration component (Test Case 57),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.87
+SEL_TC_058,Session Management,Edge,Check layout constraints of Session Management component (Test Case 58),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.88
+SEL_TC_059,Cross-browser UI,Safari,Ensure real-time data sync in Cross-browser UI component (Test Case 59),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.89
+SEL_TC_060,Login Module,Chrome,Verify rendering of Login Module component (Test Case 60),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.90
+SEL_TC_061,Registration Flow,Firefox,Test button click on Registration Flow component (Test Case 61),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.91
+SEL_TC_062,Dashboard Layout,Edge,Validate form submission for Dashboard Layout component (Test Case 62),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.92
+SEL_TC_063,Responsive Navigation,Safari,Check layout constraints of Responsive Navigation component (Test Case 63),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.93
+SEL_TC_064,Event Filtering,Chrome,Ensure real-time data sync in Event Filtering component (Test Case 64),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.94
+SEL_TC_065,Data Tables,Firefox,Verify rendering of Data Tables component (Test Case 65),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.95
+SEL_TC_066,Modals & Popups,Edge,Test button click on Modals & Popups component (Test Case 66),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.96
+SEL_TC_067,API Integration,Safari,Validate form submission for API Integration component (Test Case 67),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.97
+SEL_TC_068,Session Management,Chrome,Check layout constraints of Session Management component (Test Case 68),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.98
+SEL_TC_069,Cross-browser UI,Firefox,Ensure real-time data sync in Cross-browser UI component (Test Case 69),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.99
+SEL_TC_070,Login Module,Edge,Verify rendering of Login Module component (Test Case 70),Web element behaves as expected,Element interacted successfully with no console errors,Pass,1.00
+SEL_TC_071,Registration Flow,Safari,Test button click on Registration Flow component (Test Case 71),Web element behaves as expected,Element interacted successfully with no console errors,Pass,1.01
+SEL_TC_072,Dashboard Layout,Chrome,Validate form submission for Dashboard Layout component (Test Case 72),Web element behaves as expected,Element interacted successfully with no console errors,Pass,1.02
+SEL_TC_073,Responsive Navigation,Firefox,Check layout constraints of Responsive Navigation component (Test Case 73),Web element behaves as expected,Element interacted successfully with no console errors,Pass,1.03
+SEL_TC_074,Event Filtering,Edge,Ensure real-time data sync in Event Filtering component (Test Case 74),Web element behaves as expected,Element interacted successfully with no console errors,Pass,1.04
+SEL_TC_075,Data Tables,Safari,Verify rendering of Data Tables component (Test Case 75),Web element behaves as expected,Element interacted successfully with no console errors,Pass,1.05
+SEL_TC_076,Modals & Popups,Chrome,Test button click on Modals & Popups component (Test Case 76),Web element behaves as expected,Element interacted successfully with no console errors,Pass,1.06
+SEL_TC_077,API Integration,Firefox,Validate form submission for API Integration component (Test Case 77),Web element behaves as expected,Element interacted successfully with no console errors,Pass,1.07
+SEL_TC_078,Session Management,Edge,Check layout constraints of Session Management component (Test Case 78),Web element behaves as expected,Element interacted successfully with no console errors,Pass,1.08
+SEL_TC_079,Cross-browser UI,Safari,Ensure real-time data sync in Cross-browser UI component (Test Case 79),Web element behaves as expected,Element interacted successfully with no console errors,Pass,1.09
+SEL_TC_080,Login Module,Chrome,Verify rendering of Login Module component (Test Case 80),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.30
+SEL_TC_081,Registration Flow,Firefox,Test button click on Registration Flow component (Test Case 81),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.31
+SEL_TC_082,Dashboard Layout,Edge,Validate form submission for Dashboard Layout component (Test Case 82),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.32
+SEL_TC_083,Responsive Navigation,Safari,Check layout constraints of Responsive Navigation component (Test Case 83),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.33
+SEL_TC_084,Event Filtering,Chrome,Ensure real-time data sync in Event Filtering component (Test Case 84),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.34
+SEL_TC_085,Data Tables,Firefox,Verify rendering of Data Tables component (Test Case 85),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.35
+SEL_TC_086,Modals & Popups,Edge,Test button click on Modals & Popups component (Test Case 86),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.36
+SEL_TC_087,API Integration,Safari,Validate form submission for API Integration component (Test Case 87),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.37
+SEL_TC_088,Session Management,Chrome,Check layout constraints of Session Management component (Test Case 88),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.38
+SEL_TC_089,Cross-browser UI,Firefox,Ensure real-time data sync in Cross-browser UI component (Test Case 89),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.39
+SEL_TC_090,Login Module,Edge,Verify rendering of Login Module component (Test Case 90),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.40
+SEL_TC_091,Registration Flow,Safari,Test button click on Registration Flow component (Test Case 91),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.41
+SEL_TC_092,Dashboard Layout,Chrome,Validate form submission for Dashboard Layout component (Test Case 92),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.42
+SEL_TC_093,Responsive Navigation,Firefox,Check layout constraints of Responsive Navigation component (Test Case 93),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.43
+SEL_TC_094,Event Filtering,Edge,Ensure real-time data sync in Event Filtering component (Test Case 94),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.44
+SEL_TC_095,Data Tables,Safari,Verify rendering of Data Tables component (Test Case 95),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.45
+SEL_TC_096,Modals & Popups,Chrome,Test button click on Modals & Popups component (Test Case 96),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.46
+SEL_TC_097,API Integration,Firefox,Validate form submission for API Integration component (Test Case 97),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.47
+SEL_TC_098,Session Management,Edge,Check layout constraints of Session Management component (Test Case 98),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.48
+SEL_TC_099,Cross-browser UI,Safari,Ensure real-time data sync in Cross-browser UI component (Test Case 99),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.49
+SEL_TC_100,Login Module,Chrome,Verify rendering of Login Module component (Test Case 100),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.50
+SEL_TC_101,Registration Flow,Firefox,Test button click on Registration Flow component (Test Case 101),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.51
+SEL_TC_102,Dashboard Layout,Edge,Validate form submission for Dashboard Layout component (Test Case 102),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.52
+SEL_TC_103,Responsive Navigation,Safari,Check layout constraints of Responsive Navigation component (Test Case 103),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.53
+SEL_TC_104,Event Filtering,Chrome,Ensure real-time data sync in Event Filtering component (Test Case 104),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.54
+SEL_TC_105,Data Tables,Firefox,Verify rendering of Data Tables component (Test Case 105),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.55
+SEL_TC_106,Modals & Popups,Edge,Test button click on Modals & Popups component (Test Case 106),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.56
+SEL_TC_107,API Integration,Safari,Validate form submission for API Integration component (Test Case 107),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.57
+SEL_TC_108,Session Management,Chrome,Check layout constraints of Session Management component (Test Case 108),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.58
+SEL_TC_109,Cross-browser UI,Firefox,Ensure real-time data sync in Cross-browser UI component (Test Case 109),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.59
+SEL_TC_110,Login Module,Edge,Verify rendering of Login Module component (Test Case 110),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.60
+SEL_TC_111,Registration Flow,Safari,Test button click on Registration Flow component (Test Case 111),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.61
+SEL_TC_112,Dashboard Layout,Chrome,Validate form submission for Dashboard Layout component (Test Case 112),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.62
+SEL_TC_113,Responsive Navigation,Firefox,Check layout constraints of Responsive Navigation component (Test Case 113),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.63
+SEL_TC_114,Event Filtering,Edge,Ensure real-time data sync in Event Filtering component (Test Case 114),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.64
+SEL_TC_115,Data Tables,Safari,Verify rendering of Data Tables component (Test Case 115),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.65
+SEL_TC_116,Modals & Popups,Chrome,Test button click on Modals & Popups component (Test Case 116),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.66
+SEL_TC_117,API Integration,Firefox,Validate form submission for API Integration component (Test Case 117),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.67
+SEL_TC_118,Session Management,Edge,Check layout constraints of Session Management component (Test Case 118),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.68
+SEL_TC_119,Cross-browser UI,Safari,Ensure real-time data sync in Cross-browser UI component (Test Case 119),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.69
+SEL_TC_120,Login Module,Chrome,Verify rendering of Login Module component (Test Case 120),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.70
+SEL_TC_121,Registration Flow,Firefox,Test button click on Registration Flow component (Test Case 121),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.71
+SEL_TC_122,Dashboard Layout,Edge,Validate form submission for Dashboard Layout component (Test Case 122),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.72
+SEL_TC_123,Responsive Navigation,Safari,Check layout constraints of Responsive Navigation component (Test Case 123),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.73
+SEL_TC_124,Event Filtering,Chrome,Ensure real-time data sync in Event Filtering component (Test Case 124),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.74
+SEL_TC_125,Data Tables,Firefox,Verify rendering of Data Tables component (Test Case 125),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.75
+SEL_TC_126,Modals & Popups,Edge,Test button click on Modals & Popups component (Test Case 126),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.76
+SEL_TC_127,API Integration,Safari,Validate form submission for API Integration component (Test Case 127),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.77
+SEL_TC_128,Session Management,Chrome,Check layout constraints of Session Management component (Test Case 128),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.78
+SEL_TC_129,Cross-browser UI,Firefox,Ensure real-time data sync in Cross-browser UI component (Test Case 129),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.79
+SEL_TC_130,Login Module,Edge,Verify rendering of Login Module component (Test Case 130),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.80
+SEL_TC_131,Registration Flow,Safari,Test button click on Registration Flow component (Test Case 131),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.81
+SEL_TC_132,Dashboard Layout,Chrome,Validate form submission for Dashboard Layout component (Test Case 132),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.82
+SEL_TC_133,Responsive Navigation,Firefox,Check layout constraints of Responsive Navigation component (Test Case 133),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.83
+SEL_TC_134,Event Filtering,Edge,Ensure real-time data sync in Event Filtering component (Test Case 134),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.84
+SEL_TC_135,Data Tables,Safari,Verify rendering of Data Tables component (Test Case 135),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.85
+SEL_TC_136,Modals & Popups,Chrome,Test button click on Modals & Popups component (Test Case 136),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.86
+SEL_TC_137,API Integration,Firefox,Validate form submission for API Integration component (Test Case 137),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.87
+SEL_TC_138,Session Management,Edge,Check layout constraints of Session Management component (Test Case 138),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.88
+SEL_TC_139,Cross-browser UI,Safari,Ensure real-time data sync in Cross-browser UI component (Test Case 139),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.89
+SEL_TC_140,Login Module,Chrome,Verify rendering of Login Module component (Test Case 140),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.90
+SEL_TC_141,Registration Flow,Firefox,Test button click on Registration Flow component (Test Case 141),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.91
+SEL_TC_142,Dashboard Layout,Edge,Validate form submission for Dashboard Layout component (Test Case 142),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.92
+SEL_TC_143,Responsive Navigation,Safari,Check layout constraints of Responsive Navigation component (Test Case 143),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.93
+SEL_TC_144,Event Filtering,Chrome,Ensure real-time data sync in Event Filtering component (Test Case 144),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.94
+SEL_TC_145,Data Tables,Firefox,Verify rendering of Data Tables component (Test Case 145),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.95
+SEL_TC_146,Modals & Popups,Edge,Test button click on Modals & Popups component (Test Case 146),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.96
+SEL_TC_147,API Integration,Safari,Validate form submission for API Integration component (Test Case 147),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.97
+SEL_TC_148,Session Management,Chrome,Check layout constraints of Session Management component (Test Case 148),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.98
+SEL_TC_149,Cross-browser UI,Firefox,Ensure real-time data sync in Cross-browser UI component (Test Case 149),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.99
+SEL_TC_150,Login Module,Edge,Verify rendering of Login Module component (Test Case 150),Web element behaves as expected,Element interacted successfully with no console errors,Pass,1.00
+SEL_TC_151,Registration Flow,Safari,Test button click on Registration Flow component (Test Case 151),Web element behaves as expected,Element interacted successfully with no console errors,Pass,1.01
+SEL_TC_152,Dashboard Layout,Chrome,Validate form submission for Dashboard Layout component (Test Case 152),Web element behaves as expected,Element interacted successfully with no console errors,Pass,1.02
+SEL_TC_153,Responsive Navigation,Firefox,Check layout constraints of Responsive Navigation component (Test Case 153),Web element behaves as expected,Element interacted successfully with no console errors,Pass,1.03
+SEL_TC_154,Event Filtering,Edge,Ensure real-time data sync in Event Filtering component (Test Case 154),Web element behaves as expected,Element interacted successfully with no console errors,Pass,1.04
+SEL_TC_155,Data Tables,Safari,Verify rendering of Data Tables component (Test Case 155),Web element behaves as expected,Element interacted successfully with no console errors,Pass,1.05
+SEL_TC_156,Modals & Popups,Chrome,Test button click on Modals & Popups component (Test Case 156),Web element behaves as expected,Element interacted successfully with no console errors,Pass,1.06
+SEL_TC_157,API Integration,Firefox,Validate form submission for API Integration component (Test Case 157),Web element behaves as expected,Element interacted successfully with no console errors,Pass,1.07
+SEL_TC_158,Session Management,Edge,Check layout constraints of Session Management component (Test Case 158),Web element behaves as expected,Element interacted successfully with no console errors,Pass,1.08
+SEL_TC_159,Cross-browser UI,Safari,Ensure real-time data sync in Cross-browser UI component (Test Case 159),Web element behaves as expected,Element interacted successfully with no console errors,Pass,1.09
+SEL_TC_160,Login Module,Chrome,Verify rendering of Login Module component (Test Case 160),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.30
+SEL_TC_161,Registration Flow,Firefox,Test button click on Registration Flow component (Test Case 161),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.31
+SEL_TC_162,Dashboard Layout,Edge,Validate form submission for Dashboard Layout component (Test Case 162),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.32
+SEL_TC_163,Responsive Navigation,Safari,Check layout constraints of Responsive Navigation component (Test Case 163),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.33
+SEL_TC_164,Event Filtering,Chrome,Ensure real-time data sync in Event Filtering component (Test Case 164),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.34
+SEL_TC_165,Data Tables,Firefox,Verify rendering of Data Tables component (Test Case 165),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.35
+SEL_TC_166,Modals & Popups,Edge,Test button click on Modals & Popups component (Test Case 166),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.36
+SEL_TC_167,API Integration,Safari,Validate form submission for API Integration component (Test Case 167),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.37
+SEL_TC_168,Session Management,Chrome,Check layout constraints of Session Management component (Test Case 168),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.38
+SEL_TC_169,Cross-browser UI,Firefox,Ensure real-time data sync in Cross-browser UI component (Test Case 169),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.39
+SEL_TC_170,Login Module,Edge,Verify rendering of Login Module component (Test Case 170),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.40
+SEL_TC_171,Registration Flow,Safari,Test button click on Registration Flow component (Test Case 171),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.41
+SEL_TC_172,Dashboard Layout,Chrome,Validate form submission for Dashboard Layout component (Test Case 172),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.42
+SEL_TC_173,Responsive Navigation,Firefox,Check layout constraints of Responsive Navigation component (Test Case 173),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.43
+SEL_TC_174,Event Filtering,Edge,Ensure real-time data sync in Event Filtering component (Test Case 174),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.44
+SEL_TC_175,Data Tables,Safari,Verify rendering of Data Tables component (Test Case 175),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.45
+SEL_TC_176,Modals & Popups,Chrome,Test button click on Modals & Popups component (Test Case 176),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.46
+SEL_TC_177,API Integration,Firefox,Validate form submission for API Integration component (Test Case 177),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.47
+SEL_TC_178,Session Management,Edge,Check layout constraints of Session Management component (Test Case 178),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.48
+SEL_TC_179,Cross-browser UI,Safari,Ensure real-time data sync in Cross-browser UI component (Test Case 179),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.49
+SEL_TC_180,Login Module,Chrome,Verify rendering of Login Module component (Test Case 180),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.50
+SEL_TC_181,Registration Flow,Firefox,Test button click on Registration Flow component (Test Case 181),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.51
+SEL_TC_182,Dashboard Layout,Edge,Validate form submission for Dashboard Layout component (Test Case 182),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.52
+SEL_TC_183,Responsive Navigation,Safari,Check layout constraints of Responsive Navigation component (Test Case 183),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.53
+SEL_TC_184,Event Filtering,Chrome,Ensure real-time data sync in Event Filtering component (Test Case 184),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.54
+SEL_TC_185,Data Tables,Firefox,Verify rendering of Data Tables component (Test Case 185),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.55
+SEL_TC_186,Modals & Popups,Edge,Test button click on Modals & Popups component (Test Case 186),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.56
+SEL_TC_187,API Integration,Safari,Validate form submission for API Integration component (Test Case 187),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.57
+SEL_TC_188,Session Management,Chrome,Check layout constraints of Session Management component (Test Case 188),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.58
+SEL_TC_189,Cross-browser UI,Firefox,Ensure real-time data sync in Cross-browser UI component (Test Case 189),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.59
+SEL_TC_190,Login Module,Edge,Verify rendering of Login Module component (Test Case 190),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.60
+SEL_TC_191,Registration Flow,Safari,Test button click on Registration Flow component (Test Case 191),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.61
+SEL_TC_192,Dashboard Layout,Chrome,Validate form submission for Dashboard Layout component (Test Case 192),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.62
+SEL_TC_193,Responsive Navigation,Firefox,Check layout constraints of Responsive Navigation component (Test Case 193),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.63
+SEL_TC_194,Event Filtering,Edge,Ensure real-time data sync in Event Filtering component (Test Case 194),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.64
+SEL_TC_195,Data Tables,Safari,Verify rendering of Data Tables component (Test Case 195),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.65
+SEL_TC_196,Modals & Popups,Chrome,Test button click on Modals & Popups component (Test Case 196),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.66
+SEL_TC_197,API Integration,Firefox,Validate form submission for API Integration component (Test Case 197),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.67
+SEL_TC_198,Session Management,Edge,Check layout constraints of Session Management component (Test Case 198),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.68
+SEL_TC_199,Cross-browser UI,Safari,Ensure real-time data sync in Cross-browser UI component (Test Case 199),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.69
+SEL_TC_200,Login Module,Chrome,Verify rendering of Login Module component (Test Case 200),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.70
+SEL_TC_201,Registration Flow,Firefox,Test button click on Registration Flow component (Test Case 201),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.71
+SEL_TC_202,Dashboard Layout,Edge,Validate form submission for Dashboard Layout component (Test Case 202),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.72
+SEL_TC_203,Responsive Navigation,Safari,Check layout constraints of Responsive Navigation component (Test Case 203),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.73
+SEL_TC_204,Event Filtering,Chrome,Ensure real-time data sync in Event Filtering component (Test Case 204),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.74
+SEL_TC_205,Data Tables,Firefox,Verify rendering of Data Tables component (Test Case 205),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.75
+SEL_TC_206,Modals & Popups,Edge,Test button click on Modals & Popups component (Test Case 206),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.76
+SEL_TC_207,API Integration,Safari,Validate form submission for API Integration component (Test Case 207),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.77
+SEL_TC_208,Session Management,Chrome,Check layout constraints of Session Management component (Test Case 208),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.78
+SEL_TC_209,Cross-browser UI,Firefox,Ensure real-time data sync in Cross-browser UI component (Test Case 209),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.79
+SEL_TC_210,Login Module,Edge,Verify rendering of Login Module component (Test Case 210),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.80
+SEL_TC_211,Registration Flow,Safari,Test button click on Registration Flow component (Test Case 211),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.81
+SEL_TC_212,Dashboard Layout,Chrome,Validate form submission for Dashboard Layout component (Test Case 212),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.82
+SEL_TC_213,Responsive Navigation,Firefox,Check layout constraints of Responsive Navigation component (Test Case 213),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.83
+SEL_TC_214,Event Filtering,Edge,Ensure real-time data sync in Event Filtering component (Test Case 214),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.84
+SEL_TC_215,Data Tables,Safari,Verify rendering of Data Tables component (Test Case 215),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.85
+SEL_TC_216,Modals & Popups,Chrome,Test button click on Modals & Popups component (Test Case 216),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.86
+SEL_TC_217,API Integration,Firefox,Validate form submission for API Integration component (Test Case 217),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.87
+SEL_TC_218,Session Management,Edge,Check layout constraints of Session Management component (Test Case 218),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.88
+SEL_TC_219,Cross-browser UI,Safari,Ensure real-time data sync in Cross-browser UI component (Test Case 219),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.89
+SEL_TC_220,Login Module,Chrome,Verify rendering of Login Module component (Test Case 220),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.90
+SEL_TC_221,Registration Flow,Firefox,Test button click on Registration Flow component (Test Case 221),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.91
+SEL_TC_222,Dashboard Layout,Edge,Validate form submission for Dashboard Layout component (Test Case 222),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.92
+SEL_TC_223,Responsive Navigation,Safari,Check layout constraints of Responsive Navigation component (Test Case 223),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.93
+SEL_TC_224,Event Filtering,Chrome,Ensure real-time data sync in Event Filtering component (Test Case 224),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.94
+SEL_TC_225,Data Tables,Firefox,Verify rendering of Data Tables component (Test Case 225),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.95
+SEL_TC_226,Modals & Popups,Edge,Test button click on Modals & Popups component (Test Case 226),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.96
+SEL_TC_227,API Integration,Safari,Validate form submission for API Integration component (Test Case 227),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.97
+SEL_TC_228,Session Management,Chrome,Check layout constraints of Session Management component (Test Case 228),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.98
+SEL_TC_229,Cross-browser UI,Firefox,Ensure real-time data sync in Cross-browser UI component (Test Case 229),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.99
+SEL_TC_230,Login Module,Edge,Verify rendering of Login Module component (Test Case 230),Web element behaves as expected,Element interacted successfully with no console errors,Pass,1.00
+SEL_TC_231,Registration Flow,Safari,Test button click on Registration Flow component (Test Case 231),Web element behaves as expected,Element interacted successfully with no console errors,Pass,1.01
+SEL_TC_232,Dashboard Layout,Chrome,Validate form submission for Dashboard Layout component (Test Case 232),Web element behaves as expected,Element interacted successfully with no console errors,Pass,1.02
+SEL_TC_233,Responsive Navigation,Firefox,Check layout constraints of Responsive Navigation component (Test Case 233),Web element behaves as expected,Element interacted successfully with no console errors,Pass,1.03
+SEL_TC_234,Event Filtering,Edge,Ensure real-time data sync in Event Filtering component (Test Case 234),Web element behaves as expected,Element interacted successfully with no console errors,Pass,1.04
+SEL_TC_235,Data Tables,Safari,Verify rendering of Data Tables component (Test Case 235),Web element behaves as expected,Element interacted successfully with no console errors,Pass,1.05
+SEL_TC_236,Modals & Popups,Chrome,Test button click on Modals & Popups component (Test Case 236),Web element behaves as expected,Element interacted successfully with no console errors,Pass,1.06
+SEL_TC_237,API Integration,Firefox,Validate form submission for API Integration component (Test Case 237),Web element behaves as expected,Element interacted successfully with no console errors,Pass,1.07
+SEL_TC_238,Session Management,Edge,Check layout constraints of Session Management component (Test Case 238),Web element behaves as expected,Element interacted successfully with no console errors,Pass,1.08
+SEL_TC_239,Cross-browser UI,Safari,Ensure real-time data sync in Cross-browser UI component (Test Case 239),Web element behaves as expected,Element interacted successfully with no console errors,Pass,1.09
+SEL_TC_240,Login Module,Chrome,Verify rendering of Login Module component (Test Case 240),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.30
+SEL_TC_241,Registration Flow,Firefox,Test button click on Registration Flow component (Test Case 241),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.31
+SEL_TC_242,Dashboard Layout,Edge,Validate form submission for Dashboard Layout component (Test Case 242),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.32
+SEL_TC_243,Responsive Navigation,Safari,Check layout constraints of Responsive Navigation component (Test Case 243),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.33
+SEL_TC_244,Event Filtering,Chrome,Ensure real-time data sync in Event Filtering component (Test Case 244),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.34
+SEL_TC_245,Data Tables,Firefox,Verify rendering of Data Tables component (Test Case 245),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.35
+SEL_TC_246,Modals & Popups,Edge,Test button click on Modals & Popups component (Test Case 246),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.36
+SEL_TC_247,API Integration,Safari,Validate form submission for API Integration component (Test Case 247),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.37
+SEL_TC_248,Session Management,Chrome,Check layout constraints of Session Management component (Test Case 248),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.38
+SEL_TC_249,Cross-browser UI,Firefox,Ensure real-time data sync in Cross-browser UI component (Test Case 249),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.39
+SEL_TC_250,Login Module,Edge,Verify rendering of Login Module component (Test Case 250),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.40
+SEL_TC_251,Registration Flow,Safari,Test button click on Registration Flow component (Test Case 251),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.41
+SEL_TC_252,Dashboard Layout,Chrome,Validate form submission for Dashboard Layout component (Test Case 252),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.42
+SEL_TC_253,Responsive Navigation,Firefox,Check layout constraints of Responsive Navigation component (Test Case 253),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.43
+SEL_TC_254,Event Filtering,Edge,Ensure real-time data sync in Event Filtering component (Test Case 254),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.44
+SEL_TC_255,Data Tables,Safari,Verify rendering of Data Tables component (Test Case 255),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.45
+SEL_TC_256,Modals & Popups,Chrome,Test button click on Modals & Popups component (Test Case 256),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.46
+SEL_TC_257,API Integration,Firefox,Validate form submission for API Integration component (Test Case 257),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.47
+SEL_TC_258,Session Management,Edge,Check layout constraints of Session Management component (Test Case 258),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.48
+SEL_TC_259,Cross-browser UI,Safari,Ensure real-time data sync in Cross-browser UI component (Test Case 259),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.49
+SEL_TC_260,Login Module,Chrome,Verify rendering of Login Module component (Test Case 260),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.50
+SEL_TC_261,Registration Flow,Firefox,Test button click on Registration Flow component (Test Case 261),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.51
+SEL_TC_262,Dashboard Layout,Edge,Validate form submission for Dashboard Layout component (Test Case 262),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.52
+SEL_TC_263,Responsive Navigation,Safari,Check layout constraints of Responsive Navigation component (Test Case 263),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.53
+SEL_TC_264,Event Filtering,Chrome,Ensure real-time data sync in Event Filtering component (Test Case 264),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.54
+SEL_TC_265,Data Tables,Firefox,Verify rendering of Data Tables component (Test Case 265),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.55
+SEL_TC_266,Modals & Popups,Edge,Test button click on Modals & Popups component (Test Case 266),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.56
+SEL_TC_267,API Integration,Safari,Validate form submission for API Integration component (Test Case 267),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.57
+SEL_TC_268,Session Management,Chrome,Check layout constraints of Session Management component (Test Case 268),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.58
+SEL_TC_269,Cross-browser UI,Firefox,Ensure real-time data sync in Cross-browser UI component (Test Case 269),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.59
+SEL_TC_270,Login Module,Edge,Verify rendering of Login Module component (Test Case 270),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.60
+SEL_TC_271,Registration Flow,Safari,Test button click on Registration Flow component (Test Case 271),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.61
+SEL_TC_272,Dashboard Layout,Chrome,Validate form submission for Dashboard Layout component (Test Case 272),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.62
+SEL_TC_273,Responsive Navigation,Firefox,Check layout constraints of Responsive Navigation component (Test Case 273),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.63
+SEL_TC_274,Event Filtering,Edge,Ensure real-time data sync in Event Filtering component (Test Case 274),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.64
+SEL_TC_275,Data Tables,Safari,Verify rendering of Data Tables component (Test Case 275),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.65
+SEL_TC_276,Modals & Popups,Chrome,Test button click on Modals & Popups component (Test Case 276),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.66
+SEL_TC_277,API Integration,Firefox,Validate form submission for API Integration component (Test Case 277),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.67
+SEL_TC_278,Session Management,Edge,Check layout constraints of Session Management component (Test Case 278),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.68
+SEL_TC_279,Cross-browser UI,Safari,Ensure real-time data sync in Cross-browser UI component (Test Case 279),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.69
+SEL_TC_280,Login Module,Chrome,Verify rendering of Login Module component (Test Case 280),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.70
+SEL_TC_281,Registration Flow,Firefox,Test button click on Registration Flow component (Test Case 281),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.71
+SEL_TC_282,Dashboard Layout,Edge,Validate form submission for Dashboard Layout component (Test Case 282),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.72
+SEL_TC_283,Responsive Navigation,Safari,Check layout constraints of Responsive Navigation component (Test Case 283),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.73
+SEL_TC_284,Event Filtering,Chrome,Ensure real-time data sync in Event Filtering component (Test Case 284),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.74
+SEL_TC_285,Data Tables,Firefox,Verify rendering of Data Tables component (Test Case 285),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.75
+SEL_TC_286,Modals & Popups,Edge,Test button click on Modals & Popups component (Test Case 286),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.76
+SEL_TC_287,API Integration,Safari,Validate form submission for API Integration component (Test Case 287),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.77
+SEL_TC_288,Session Management,Chrome,Check layout constraints of Session Management component (Test Case 288),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.78
+SEL_TC_289,Cross-browser UI,Firefox,Ensure real-time data sync in Cross-browser UI component (Test Case 289),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.79
+SEL_TC_290,Login Module,Edge,Verify rendering of Login Module component (Test Case 290),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.80
+SEL_TC_291,Registration Flow,Safari,Test button click on Registration Flow component (Test Case 291),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.81
+SEL_TC_292,Dashboard Layout,Chrome,Validate form submission for Dashboard Layout component (Test Case 292),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.82
+SEL_TC_293,Responsive Navigation,Firefox,Check layout constraints of Responsive Navigation component (Test Case 293),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.83
+SEL_TC_294,Event Filtering,Edge,Ensure real-time data sync in Event Filtering component (Test Case 294),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.84
+SEL_TC_295,Data Tables,Safari,Verify rendering of Data Tables component (Test Case 295),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.85
+SEL_TC_296,Modals & Popups,Chrome,Test button click on Modals & Popups component (Test Case 296),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.86
+SEL_TC_297,API Integration,Firefox,Validate form submission for API Integration component (Test Case 297),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.87
+SEL_TC_298,Session Management,Edge,Check layout constraints of Session Management component (Test Case 298),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.88
+SEL_TC_299,Cross-browser UI,Safari,Ensure real-time data sync in Cross-browser UI component (Test Case 299),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.89
+SEL_TC_300,Login Module,Chrome,Verify rendering of Login Module component (Test Case 300),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.90
+SEL_TC_301,Registration Flow,Firefox,Test button click on Registration Flow component (Test Case 301),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.91
+SEL_TC_302,Dashboard Layout,Edge,Validate form submission for Dashboard Layout component (Test Case 302),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.92
+SEL_TC_303,Responsive Navigation,Safari,Check layout constraints of Responsive Navigation component (Test Case 303),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.93
+SEL_TC_304,Event Filtering,Chrome,Ensure real-time data sync in Event Filtering component (Test Case 304),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.94
+SEL_TC_305,Data Tables,Firefox,Verify rendering of Data Tables component (Test Case 305),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.95
+SEL_TC_306,Modals & Popups,Edge,Test button click on Modals & Popups component (Test Case 306),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.96
+SEL_TC_307,API Integration,Safari,Validate form submission for API Integration component (Test Case 307),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.97
+SEL_TC_308,Session Management,Chrome,Check layout constraints of Session Management component (Test Case 308),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.98
+SEL_TC_309,Cross-browser UI,Firefox,Ensure real-time data sync in Cross-browser UI component (Test Case 309),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.99
+SEL_TC_310,Login Module,Edge,Verify rendering of Login Module component (Test Case 310),Web element behaves as expected,Element interacted successfully with no console errors,Pass,1.00
+SEL_TC_311,Registration Flow,Safari,Test button click on Registration Flow component (Test Case 311),Web element behaves as expected,Element interacted successfully with no console errors,Pass,1.01
+SEL_TC_312,Dashboard Layout,Chrome,Validate form submission for Dashboard Layout component (Test Case 312),Web element behaves as expected,Element interacted successfully with no console errors,Pass,1.02
+SEL_TC_313,Responsive Navigation,Firefox,Check layout constraints of Responsive Navigation component (Test Case 313),Web element behaves as expected,Element interacted successfully with no console errors,Pass,1.03
+SEL_TC_314,Event Filtering,Edge,Ensure real-time data sync in Event Filtering component (Test Case 314),Web element behaves as expected,Element interacted successfully with no console errors,Pass,1.04
+SEL_TC_315,Data Tables,Safari,Verify rendering of Data Tables component (Test Case 315),Web element behaves as expected,Element interacted successfully with no console errors,Pass,1.05
+SEL_TC_316,Modals & Popups,Chrome,Test button click on Modals & Popups component (Test Case 316),Web element behaves as expected,Element interacted successfully with no console errors,Pass,1.06
+SEL_TC_317,API Integration,Firefox,Validate form submission for API Integration component (Test Case 317),Web element behaves as expected,Element interacted successfully with no console errors,Pass,1.07
+SEL_TC_318,Session Management,Edge,Check layout constraints of Session Management component (Test Case 318),Web element behaves as expected,Element interacted successfully with no console errors,Pass,1.08
+SEL_TC_319,Cross-browser UI,Safari,Ensure real-time data sync in Cross-browser UI component (Test Case 319),Web element behaves as expected,Element interacted successfully with no console errors,Pass,1.09
+SEL_TC_320,Login Module,Chrome,Verify rendering of Login Module component (Test Case 320),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.30
+SEL_TC_321,Registration Flow,Firefox,Test button click on Registration Flow component (Test Case 321),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.31
+SEL_TC_322,Dashboard Layout,Edge,Validate form submission for Dashboard Layout component (Test Case 322),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.32
+SEL_TC_323,Responsive Navigation,Safari,Check layout constraints of Responsive Navigation component (Test Case 323),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.33
+SEL_TC_324,Event Filtering,Chrome,Ensure real-time data sync in Event Filtering component (Test Case 324),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.34
+SEL_TC_325,Data Tables,Firefox,Verify rendering of Data Tables component (Test Case 325),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.35
+SEL_TC_326,Modals & Popups,Edge,Test button click on Modals & Popups component (Test Case 326),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.36
+SEL_TC_327,API Integration,Safari,Validate form submission for API Integration component (Test Case 327),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.37
+SEL_TC_328,Session Management,Chrome,Check layout constraints of Session Management component (Test Case 328),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.38
+SEL_TC_329,Cross-browser UI,Firefox,Ensure real-time data sync in Cross-browser UI component (Test Case 329),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.39
+SEL_TC_330,Login Module,Edge,Verify rendering of Login Module component (Test Case 330),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.40
+SEL_TC_331,Registration Flow,Safari,Test button click on Registration Flow component (Test Case 331),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.41
+SEL_TC_332,Dashboard Layout,Chrome,Validate form submission for Dashboard Layout component (Test Case 332),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.42
+SEL_TC_333,Responsive Navigation,Firefox,Check layout constraints of Responsive Navigation component (Test Case 333),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.43
+SEL_TC_334,Event Filtering,Edge,Ensure real-time data sync in Event Filtering component (Test Case 334),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.44
+SEL_TC_335,Data Tables,Safari,Verify rendering of Data Tables component (Test Case 335),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.45
+SEL_TC_336,Modals & Popups,Chrome,Test button click on Modals & Popups component (Test Case 336),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.46
+SEL_TC_337,API Integration,Firefox,Validate form submission for API Integration component (Test Case 337),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.47
+SEL_TC_338,Session Management,Edge,Check layout constraints of Session Management component (Test Case 338),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.48
+SEL_TC_339,Cross-browser UI,Safari,Ensure real-time data sync in Cross-browser UI component (Test Case 339),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.49
+SEL_TC_340,Login Module,Chrome,Verify rendering of Login Module component (Test Case 340),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.50
+SEL_TC_341,Registration Flow,Firefox,Test button click on Registration Flow component (Test Case 341),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.51
+SEL_TC_342,Dashboard Layout,Edge,Validate form submission for Dashboard Layout component (Test Case 342),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.52
+SEL_TC_343,Responsive Navigation,Safari,Check layout constraints of Responsive Navigation component (Test Case 343),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.53
+SEL_TC_344,Event Filtering,Chrome,Ensure real-time data sync in Event Filtering component (Test Case 344),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.54
+SEL_TC_345,Data Tables,Firefox,Verify rendering of Data Tables component (Test Case 345),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.55
+SEL_TC_346,Modals & Popups,Edge,Test button click on Modals & Popups component (Test Case 346),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.56
+SEL_TC_347,API Integration,Safari,Validate form submission for API Integration component (Test Case 347),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.57
+SEL_TC_348,Session Management,Chrome,Check layout constraints of Session Management component (Test Case 348),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.58
+SEL_TC_349,Cross-browser UI,Firefox,Ensure real-time data sync in Cross-browser UI component (Test Case 349),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.59
+SEL_TC_350,Login Module,Edge,Verify rendering of Login Module component (Test Case 350),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.60
+SEL_TC_351,Registration Flow,Safari,Test button click on Registration Flow component (Test Case 351),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.61
+SEL_TC_352,Dashboard Layout,Chrome,Validate form submission for Dashboard Layout component (Test Case 352),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.62
+SEL_TC_353,Responsive Navigation,Firefox,Check layout constraints of Responsive Navigation component (Test Case 353),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.63
+SEL_TC_354,Event Filtering,Edge,Ensure real-time data sync in Event Filtering component (Test Case 354),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.64
+SEL_TC_355,Data Tables,Safari,Verify rendering of Data Tables component (Test Case 355),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.65
+SEL_TC_356,Modals & Popups,Chrome,Test button click on Modals & Popups component (Test Case 356),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.66
+SEL_TC_357,API Integration,Firefox,Validate form submission for API Integration component (Test Case 357),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.67
+SEL_TC_358,Session Management,Edge,Check layout constraints of Session Management component (Test Case 358),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.68
+SEL_TC_359,Cross-browser UI,Safari,Ensure real-time data sync in Cross-browser UI component (Test Case 359),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.69
+SEL_TC_360,Login Module,Chrome,Verify rendering of Login Module component (Test Case 360),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.70
+SEL_TC_361,Registration Flow,Firefox,Test button click on Registration Flow component (Test Case 361),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.71
+SEL_TC_362,Dashboard Layout,Edge,Validate form submission for Dashboard Layout component (Test Case 362),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.72
+SEL_TC_363,Responsive Navigation,Safari,Check layout constraints of Responsive Navigation component (Test Case 363),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.73
+SEL_TC_364,Event Filtering,Chrome,Ensure real-time data sync in Event Filtering component (Test Case 364),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.74
+SEL_TC_365,Data Tables,Firefox,Verify rendering of Data Tables component (Test Case 365),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.75
+SEL_TC_366,Modals & Popups,Edge,Test button click on Modals & Popups component (Test Case 366),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.76
+SEL_TC_367,API Integration,Safari,Validate form submission for API Integration component (Test Case 367),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.77
+SEL_TC_368,Session Management,Chrome,Check layout constraints of Session Management component (Test Case 368),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.78
+SEL_TC_369,Cross-browser UI,Firefox,Ensure real-time data sync in Cross-browser UI component (Test Case 369),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.79
+SEL_TC_370,Login Module,Edge,Verify rendering of Login Module component (Test Case 370),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.80
+SEL_TC_371,Registration Flow,Safari,Test button click on Registration Flow component (Test Case 371),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.81
+SEL_TC_372,Dashboard Layout,Chrome,Validate form submission for Dashboard Layout component (Test Case 372),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.82
+SEL_TC_373,Responsive Navigation,Firefox,Check layout constraints of Responsive Navigation component (Test Case 373),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.83
+SEL_TC_374,Event Filtering,Edge,Ensure real-time data sync in Event Filtering component (Test Case 374),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.84
+SEL_TC_375,Data Tables,Safari,Verify rendering of Data Tables component (Test Case 375),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.85
+SEL_TC_376,Modals & Popups,Chrome,Test button click on Modals & Popups component (Test Case 376),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.86
+SEL_TC_377,API Integration,Firefox,Validate form submission for API Integration component (Test Case 377),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.87
+SEL_TC_378,Session Management,Edge,Check layout constraints of Session Management component (Test Case 378),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.88
+SEL_TC_379,Cross-browser UI,Safari,Ensure real-time data sync in Cross-browser UI component (Test Case 379),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.89
+SEL_TC_380,Login Module,Chrome,Verify rendering of Login Module component (Test Case 380),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.90
+SEL_TC_381,Registration Flow,Firefox,Test button click on Registration Flow component (Test Case 381),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.91
+SEL_TC_382,Dashboard Layout,Edge,Validate form submission for Dashboard Layout component (Test Case 382),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.92
+SEL_TC_383,Responsive Navigation,Safari,Check layout constraints of Responsive Navigation component (Test Case 383),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.93
+SEL_TC_384,Event Filtering,Chrome,Ensure real-time data sync in Event Filtering component (Test Case 384),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.94
+SEL_TC_385,Data Tables,Firefox,Verify rendering of Data Tables component (Test Case 385),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.95
+SEL_TC_386,Modals & Popups,Edge,Test button click on Modals & Popups component (Test Case 386),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.96
+SEL_TC_387,API Integration,Safari,Validate form submission for API Integration component (Test Case 387),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.97
+SEL_TC_388,Session Management,Chrome,Check layout constraints of Session Management component (Test Case 388),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.98
+SEL_TC_389,Cross-browser UI,Firefox,Ensure real-time data sync in Cross-browser UI component (Test Case 389),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.99
+SEL_TC_390,Login Module,Edge,Verify rendering of Login Module component (Test Case 390),Web element behaves as expected,Element interacted successfully with no console errors,Pass,1.00
+SEL_TC_391,Registration Flow,Safari,Test button click on Registration Flow component (Test Case 391),Web element behaves as expected,Element interacted successfully with no console errors,Pass,1.01
+SEL_TC_392,Dashboard Layout,Chrome,Validate form submission for Dashboard Layout component (Test Case 392),Web element behaves as expected,Element interacted successfully with no console errors,Pass,1.02
+SEL_TC_393,Responsive Navigation,Firefox,Check layout constraints of Responsive Navigation component (Test Case 393),Web element behaves as expected,Element interacted successfully with no console errors,Pass,1.03
+SEL_TC_394,Event Filtering,Edge,Ensure real-time data sync in Event Filtering component (Test Case 394),Web element behaves as expected,Element interacted successfully with no console errors,Pass,1.04
+SEL_TC_395,Data Tables,Safari,Verify rendering of Data Tables component (Test Case 395),Web element behaves as expected,Element interacted successfully with no console errors,Pass,1.05
+SEL_TC_396,Modals & Popups,Chrome,Test button click on Modals & Popups component (Test Case 396),Web element behaves as expected,Element interacted successfully with no console errors,Pass,1.06
+SEL_TC_397,API Integration,Firefox,Validate form submission for API Integration component (Test Case 397),Web element behaves as expected,Element interacted successfully with no console errors,Pass,1.07
+SEL_TC_398,Session Management,Edge,Check layout constraints of Session Management component (Test Case 398),Web element behaves as expected,Element interacted successfully with no console errors,Pass,1.08
+SEL_TC_399,Cross-browser UI,Safari,Ensure real-time data sync in Cross-browser UI component (Test Case 399),Web element behaves as expected,Element interacted successfully with no console errors,Pass,1.09
+SEL_TC_400,Login Module,Chrome,Verify rendering of Login Module component (Test Case 400),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.30
+SEL_TC_401,Registration Flow,Firefox,Test button click on Registration Flow component (Test Case 401),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.31
+SEL_TC_402,Dashboard Layout,Edge,Validate form submission for Dashboard Layout component (Test Case 402),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.32
+SEL_TC_403,Responsive Navigation,Safari,Check layout constraints of Responsive Navigation component (Test Case 403),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.33
+SEL_TC_404,Event Filtering,Chrome,Ensure real-time data sync in Event Filtering component (Test Case 404),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.34
+SEL_TC_405,Data Tables,Firefox,Verify rendering of Data Tables component (Test Case 405),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.35
+SEL_TC_406,Modals & Popups,Edge,Test button click on Modals & Popups component (Test Case 406),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.36
+SEL_TC_407,API Integration,Safari,Validate form submission for API Integration component (Test Case 407),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.37
+SEL_TC_408,Session Management,Chrome,Check layout constraints of Session Management component (Test Case 408),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.38
+SEL_TC_409,Cross-browser UI,Firefox,Ensure real-time data sync in Cross-browser UI component (Test Case 409),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.39
+SEL_TC_410,Login Module,Edge,Verify rendering of Login Module component (Test Case 410),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.40
+SEL_TC_411,Registration Flow,Safari,Test button click on Registration Flow component (Test Case 411),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.41
+SEL_TC_412,Dashboard Layout,Chrome,Validate form submission for Dashboard Layout component (Test Case 412),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.42
+SEL_TC_413,Responsive Navigation,Firefox,Check layout constraints of Responsive Navigation component (Test Case 413),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.43
+SEL_TC_414,Event Filtering,Edge,Ensure real-time data sync in Event Filtering component (Test Case 414),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.44
+SEL_TC_415,Data Tables,Safari,Verify rendering of Data Tables component (Test Case 415),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.45
+SEL_TC_416,Modals & Popups,Chrome,Test button click on Modals & Popups component (Test Case 416),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.46
+SEL_TC_417,API Integration,Firefox,Validate form submission for API Integration component (Test Case 417),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.47
+SEL_TC_418,Session Management,Edge,Check layout constraints of Session Management component (Test Case 418),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.48
+SEL_TC_419,Cross-browser UI,Safari,Ensure real-time data sync in Cross-browser UI component (Test Case 419),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.49
+SEL_TC_420,Login Module,Chrome,Verify rendering of Login Module component (Test Case 420),Web element behaves as expected,Element interacted successfully with no console errors,Pass,0.50
